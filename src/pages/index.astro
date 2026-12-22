@@ -1,170 +1,461 @@
 ---
-import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Card from '../components/Card.astro';
-import Button from '../components/Button.astro';
-import { MVP_YEARS, MVP_TIME, EXPERIENCE_YEARS } from '../consts';
+import ContactBand from '../components/ContactBand.astro';
+import InterviewVideo from '../components/InterviewVideo.astro';
+import TeamNames from '../components/TeamNames.astro';
+import cutout from '../assets/kevin-cutout.png';
+import desk from '../assets/kevin-desk.jpg';
+import oslo from '../assets/ndc-oslo-2023.jpg';
+import train from '../assets/coaster-train.png';
+import { EXPERIENCE_YEARS, INTERVIEW_URL, MVP_YEARS } from '../consts';
+import { SPEAKING_COUNT } from '../data/speaking';
 
-// Get the latest blog post
-const allPosts = await getCollection('blog');
-const sortedPosts = allPosts.sort((a, b) => {
-  return new Date(b.data.date).getTime() - new Date(a.data.date).getTime();
-});
-const latestPost = sortedPosts[0];
+const articles = [
+  {
+    title: 'How I Livetweeted .NET Conf Without Watching (All of) It',
+    href: '/how-i-livetweeted-dotnet-conf-without-watching-it',
+    summary: 'The pipeline, the posting rules and what broke.',
+  },
+  {
+    title: 'Using AI Bots to Help Run Community Conferences',
+    href: '/using-ai-bots-to-help-run-community-conferences',
+    summary: 'What Jimothy does for Hampton Roads DevFest, and what I still approve myself.',
+  },
+  {
+    title: "Santa's Naughty List MCP: C# 15 Unions in .NET 11",
+    href: '/santas-naughty-list-mcp-csharp-15-unions',
+    summary: 'I built Santa an MCP server, then used unions so the elves never crash it.',
+  },
+];
 ---
 
 <BaseLayout
-  title="Kevin W. Griffin - Azure & .NET Architect"
-  description={`Independent software consultant specializing in ASP.NET Core, Microsoft Azure, and modern web development. ${MVP_TIME}.`}
+  blueprint
+  title="Kevin Griffin | AI-first engineer"
+  description={`Hire Kevin Griffin, an AI-first engineer with ${EXPERIENCE_YEARS}+ years in software. He helps teams put AI agents to work on the software they already have.`}
 >
-  <!-- Hero Section -->
-  <Hero
-    title=".NET Architecture. Azure Infrastructure. One Expert Who Sees the Whole Picture."
-    subtitle="I help startups and scaling companies fix what's slowing them down — modernizing legacy systems, optimizing Azure costs, and building architecture that won't break at 2 AM."
-    imageSrc="/kevin_rockon.jpg"
-    imageAlt="Kevin W. Griffin"
-    audienceFilter="For founders, CTOs, and dev teams dealing with scaling pain, legacy migration, or Azure bills that make you wince."
-    primaryCTA={{
-      text: 'Schedule a free discovery call',
-      href: 'https://app.onecal.io/b/kevin-griffin/chat',
-    }}
-    secondaryCTA={{ text: 'View Courses', href: '/courses' }}
-    microcopy="No pitch. No pressure. You'll leave with clarity on what's possible — whether or not we work together."
-  />
+  <Fragment slot="head">
+    <link rel="canonical" href="https://consultwithgriff.com/" />
+  </Fragment>
 
-  <!-- Latest Article Highlight -->
-  <section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4 lg:px-8">
-      <Card variant="white" class="max-w-4xl mx-auto">
-        <div class="flex items-start gap-4">
-          <div class="flex-shrink-0">
-            <div class="w-2 h-full bg-gold rounded-full"></div>
-          </div>
-          <div class="flex-1">
-            <h2 class="text-2xl font-bold text-navy mb-4">Latest Article</h2>
-            <h3 class="text-xl font-semibold mb-3">
-              <a
-                href={`/${latestPost.data.permalink}`}
-                class="text-navy hover:text-gold transition-colors"
-              >
-                {latestPost.data.title}
+  <div class="hero">
+    <div class="wrap copy">
+      <h1>i help teams put ai agents to work.</h1>
+      <p>
+        I'm Kevin. I've been writing software for {EXPERIENCE_YEARS} years, and I build it with agents
+        every day. I can help your team do the same with the software you already have.
+      </p>
+      <div class="btns">
+        <a class="btn" href="/consulting">work with me</a>
+        <a class="btn alt" href="/about">about me</a>
+      </div>
+    </div>
+    <div
+      class="ride"
+      role="img"
+      aria-label="Kevin laughing beside an illustrated wooden roller coaster, where a red front car leads a long line of white cars"
+    >
+      <Image class="train" src={train} alt="" loading="eager" quality={90} />
+      <Image
+        class="me"
+        src={cutout}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        widths={[500, 750, 1000, 1500]}
+        sizes="(max-width: 780px) 64vw, (max-width: 1100px) 500px, (max-width: 1800px) 42vw, 750px"
+      />
+    </div>
+  </div>
+
+  <div class="proof">
+    <ul class="wrap">
+      <li>{EXPERIENCE_YEARS}+ years writing software</li>
+      <li>{MVP_YEARS}x Microsoft MVP</li>
+      <li>{SPEAKING_COUNT} speaking events</li>
+    </ul>
+  </div>
+
+  <section class="gold">
+    <div class="wrap">
+      <h2>how i can help</h2>
+      <p class="lede">AI is how I work. .NET and Azure are where I've done it longest.</p>
+
+      <div class="offers">
+        <div class="offer main navy">
+          <h3>AI engineering</h3>
+          <p>
+            We choose the first jobs for agents, set the limits and decide how the results get
+            reviewed. Your team learns to run it without me.
+          </p>
+          <a class="btn" href="/contact">tell me about your project</a>
+        </div>
+        <div class="offer">
+          <h3>.NET consulting</h3>
+          <p>
+            Modernize an older app a piece at a time, without stopping the business to rewrite it.
+          </p>
+        </div>
+        <div class="offer">
+          <h3>Azure consulting</h3>
+          <p>
+            Plan a migration, sort out the architecture or find out why the bill keeps climbing.
+          </p>
+        </div>
+      </div>
+
+      <div class="worked">
+        <h3>Teams I've worked with</h3>
+        <TeamNames />
+      </div>
+
+      <div class="stage">
+        <div>
+          <h3 class="story">"So our solo developer died..."</h3>
+          <p>
+            A business lost its only developer. What was left was 20 years of Visual Basic and .NET,
+            with no documentation and no source control.
+          </p>
+          <p>
+            I used Claude to find the latest code, understand it and handle support tickets. The
+            project is still going today.
+          </p>
+          <p>
+            That project became a talk about software archaeology with AI. You can{' '}
+            <a href={INTERVIEW_URL}>watch the interview with David Giard</a> (26 minutes) or start with
+            a short clip:
+          </p>
+          <ul class="clips">
+            <li>
+              <a href="https://www.youtube.com/shorts/gfiqgSDGr_A">
+                The developer passed away. I had a friend named Claude
               </a>
-            </h3>
-            <p class="text-gray-700 leading-relaxed mb-4">
-              {latestPost.data.excerpt || latestPost.data.summary}
-            </p>
-            <Button href={`/${latestPost.data.permalink}`} variant="primary" size="sm">
-              Read More
-            </Button>
+            </li>
+            <li>
+              <a href="https://www.youtube.com/shorts/cQkgDagcr6A">
+                Claude said no, so I showed it my MSA
+              </a>
+            </li>
+          </ul>
+          <p class="go"><a href="/consulting">More about working with me</a></p>
+        </div>
+        <InterviewVideo />
+      </div>
+    </div>
+  </section>
+
+  <section class="sky">
+    <div class="wrap">
+      <h2>i work this way every day</h2>
+      <p class="lede">
+        I lead engineering at Shows On Sale, where five of us build software with agents every day.
+        Here's how we decide what they can do alone.
+      </p>
+      <div class="review">
+        <div>
+          <h3 class="question">Does a person review everything?</h3>
+          <p class="answer">No.</p>
+          <p>
+            Small changes, like minor or patch updates to a package, can ship on Sammy's approval.
+            Even those have to pass our full code review first. It splits the work into separate
+            checks, such as code, data, security and tests, then verifies every serious finding.
+          </p>
+          <p>
+            Anything bigger waits for one of our five engineers. We decided where that line sits
+            before we gave Sammy the job.
+          </p>
+        </div>
+        <div>
+          <div class="digest">
+            <h3>Sammy's Monday digest</h3>
+            <p class="small">A real digest, shortened, with private details removed.</p>
+            <dl>
+              <dt>Tickets</dt>
+              <dd>59 updated since Friday, 19 of them new. Five of the new ones are yours.</dd>
+              <dt>Code</dt>
+              <dd>32 pull requests merged, including automated dependency updates. Five opened.</dd>
+              <dt>Doesn't match</dt>
+              <dd>
+                Seven tickets have a status that disagrees with their pull request. One still looks
+                unstarted, but its code is merged and live. I didn't change any of them.
+              </dd>
+            </dl>
           </div>
-        </div>
-      </Card>
-    </div>
-  </section>
-
-  <!-- About Section -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl lg:text-4xl font-bold text-navy mb-8 text-center">
-          Hi, I'm Kevin Griffin
-        </h2>
-
-        <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
-          <p>
-            Most .NET consultants can write code. I do something different — I make sure your team
-            can maintain what we build together.
-          </p>
-
-          <p>
-            After {EXPERIENCE_YEARS} years and{' '}
-            <strong class="text-navy">{MVP_YEARS} consecutive years as a Microsoft MVP</strong>,
-            I've learned that the best architecture is the one your team actually understands. I
-            don't parachute in with complex solutions and disappear. I design systems with{' '}
-            <strong class="text-navy">ASP.NET Core</strong> and{' '}
-            <strong class="text-navy">Microsoft Azure</strong> that scale AND transfer knowledge so you're
-            never dependent on me.
-          </p>
-
-          <p>
-            Based in Virginia, I'm a husband and father of three amazing boys. I work with startups
-            and mid-size companies across the US through remote consulting and occasional on-site
-            workshops.
-          </p>
+          <p class="quiet">On a quiet night, the whole digest is one line: nothing changed.</p>
         </div>
       </div>
+      <p class="go agents-link"><a href="/about#agents">Meet the agents I work with</a></p>
     </div>
   </section>
 
-  <!-- Services Section -->
-  <section class="py-20 bg-navy-light">
-    <div class="container mx-auto px-4 lg:px-8">
-      <h2 class="text-3xl lg:text-4xl font-bold text-white mb-12 text-center">How I Can Help</h2>
+  <section class="plain">
+    <div class="wrap">
+      <h2>writing</h2>
+      <ul class="posts">
+        {
+          articles.map((article) => (
+            <li>
+              <h3>
+                <a href={article.href}>{article.title}</a>
+              </h3>
+              <p>{article.summary}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="go"><a href="/articles">All writing</a></p>
+    </div>
+  </section>
 
-      <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        <Card variant="navy" class="text-center">
-          <div class="text-gold text-5xl mb-4">💼</div>
-          <h3 class="text-xl font-bold mb-3">Consulting</h3>
-          <p class="text-gray-200 mb-4">
-            Your architecture problem, solved — with documentation and knowledge transfer so your
-            team owns the solution.
-          </p>
-          <a href="/consulting" class="text-gold hover:text-gold-warm font-semibold">
-            Learn More →
-          </a>
-        </Card>
+  <section class="plain">
+    <div class="wrap"><h2>on stage</h2></div>
+    <Image
+      class="crowd"
+      src={oslo}
+      alt="Kevin on stage at NDC Oslo 2023, seen from the back of a packed room"
+      widths={[640, 1080, 1800]}
+      sizes="100vw"
+    />
+    <div class="wrap two">
+      <div>
+        <h3>Building MCP Servers in .NET</h3>
+        <p>TechBash 2026</p>
+      </div>
+      <blockquote>
+        <p>"probably the most practical/useful session I've attended thus far this year"</p>
+        <a href="/praise">Schuylkill Tech Guy</a>
+      </blockquote>
+    </div>
+    <p class="wrap go all-talks"><a href="/timeline">All talks</a></p>
+  </section>
 
-        <Card variant="navy" class="text-center">
-          <div class="text-gold text-5xl mb-4">🎓</div>
-          <h3 class="text-xl font-bold mb-3">Courses</h3>
-          <p class="text-gray-200 mb-4">
-            Practical .NET courses that skip the theory overload. Learn SignalR, background
-            processing, and Azure monitoring by building real features.
-          </p>
-          <a href="/courses" class="text-gold hover:text-gold-warm font-semibold">
-            View Courses →
-          </a>
-        </Card>
-
-        <Card variant="navy" class="text-center">
-          <div class="text-gold text-5xl mb-4">🎤</div>
-          <h3 class="text-xl font-bold mb-3">Speaking</h3>
-          <p class="text-gray-200 mb-4">
-            I give talks that folks actually stay awake for. Real stories from production, live
-            demos that (usually) work, and advice you can use Monday morning.
-          </p>
-          <a href="/contact" class="text-gold hover:text-gold-warm font-semibold"> Book Me → </a>
-        </Card>
+  <section class="plain">
+    <div class="wrap two">
+      <div>
+        <h2 class="hi">hi, i'm kevin</h2>
+        <Image
+          class="photo"
+          src={desk}
+          alt="Kevin smiling at his desk, next to a microphone"
+          widths={[400, 800]}
+          sizes="(max-width: 820px) 100vw, 400px"
+        />
+      </div>
+      <div>
+        <p>
+          I live in Virginia with my wife and our three boys. I've run the Hampton Roads .NET User
+          Group since 2009, and I started the nonprofit behind Hampton Roads DevFest. I'm also a
+          roller coaster nut, which explains the top of this page.
+        </p>
+        <p>
+          I don't parachute in with complex solutions and disappear. The best system is one your
+          team understands, and that's just as true when agents wrote half of it.
+        </p>
+        <p class="go"><a href="/about">More about me</a></p>
       </div>
     </div>
   </section>
 
-  <!-- Discovery Call CTA Section -->
-  <section class="py-20 bg-gold">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl lg:text-4xl font-bold text-navy mb-6">
-          Stuck Between "Rewrite Everything" and "Keep Patching"?
-        </h2>
-        <p class="text-xl text-navy mb-4 leading-relaxed">
-          Most architecture decisions aren't black and white. In 30 minutes, we'll map your
-          constraints — budget, timeline, team skills, existing systems — and identify paths forward
-          that actually fit your reality.
-        </p>
-        <p class="text-lg text-navy mb-8 opacity-90">
-          You'll leave with clarity on the tradeoffs and a direction — whether or not we work
-          together.
-        </p>
-        <Button
-          href="https://app.onecal.io/b/kevin-griffin/chat"
-          variant="secondary"
-          size="lg"
-          class="!bg-navy !border-navy !text-white hover:!bg-navy-light hover:!border-navy-light"
-        >
-          Schedule a free discovery call
-        </Button>
-      </div>
-    </div>
-  </section>
+  <ContactBand />
 </BaseLayout>
+
+<style>
+  /* The coaster runs off the left edge and stops behind the portrait (--me). */
+  .hero {
+    --me: min(41.7vw, 750px);
+    --me-r: max(0.7vw, 50vw - 780px);
+    --train-r: calc(var(--me-r) + var(--me) * 0.86);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(max(min(56vw, 800px), 35vw) - var(--header-height));
+    overflow: hidden;
+  }
+  .copy {
+    position: relative;
+    z-index: 2;
+    padding-top: clamp(20px, 3.5vw, 54px);
+  }
+  .copy h1 {
+    max-width: 13.5em;
+  }
+  .copy p {
+    max-width: 33em;
+    margin: 22px 0 0;
+    font-size: 1.25rem;
+    line-height: 1.45;
+  }
+  .ride {
+    position: absolute;
+    inset: auto 0 0;
+  }
+  .ride img {
+    position: absolute;
+    bottom: 0;
+    max-width: none;
+    height: auto;
+  }
+  .ride .me {
+    right: var(--me-r);
+    width: var(--me);
+  }
+  .ride .train {
+    right: var(--train-r);
+    width: calc(104vw - var(--train-r));
+  }
+
+  .proof {
+    position: relative;
+    z-index: 2;
+    background: var(--ink);
+    color: #fff;
+  }
+  .proof ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 40px;
+    padding: 22px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .offers {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 20px;
+    margin: 36px 0 clamp(56px, 7vw, 84px);
+  }
+  .offer {
+    padding: 28px;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .offer.navy {
+    background: var(--ink);
+  }
+  .offer p {
+    margin: 12px 0 0;
+  }
+  .offer.main h3 {
+    font-size: 1.9rem;
+  }
+  .offer.main .btn {
+    margin-top: 24px;
+  }
+  .worked {
+    margin-bottom: clamp(56px, 7vw, 84px);
+  }
+  .story {
+    margin-bottom: 12px;
+    font-size: 1.6rem;
+  }
+  .clips {
+    margin: 0 0 1.2em;
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+  .clips li {
+    padding: 3px 0;
+  }
+
+  .review {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: clamp(36px, 6vw, 88px);
+    align-items: start;
+    margin-top: 48px;
+  }
+  .question {
+    font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+  }
+  .answer {
+    margin: 18px 0 14px;
+    font: 800 clamp(3rem, 7vw, 5.5rem) / 1 var(--font-display);
+    font-stretch: 118%;
+    letter-spacing: -0.03em;
+  }
+  .digest {
+    padding: clamp(24px, 3vw, 38px);
+    border-radius: 4px 22px 22px;
+    background: #fff;
+  }
+  .digest dt {
+    margin-top: 16px;
+    font-weight: 750;
+  }
+  .digest dd {
+    margin: 2px 0 0;
+  }
+  .quiet {
+    margin: 18px 0 0;
+    font-size: 1rem;
+  }
+  .agents-link {
+    margin: 36px 0 0;
+  }
+
+  .posts {
+    margin: 36px 0 28px;
+  }
+  .posts li {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    gap: 6px 48px;
+    padding: 24px 0;
+    border-top: 2px solid var(--sky);
+  }
+  .posts p {
+    margin: 0;
+  }
+
+  .crowd {
+    width: 100%;
+    height: min(46vw, 620px);
+    margin: 36px 0 56px;
+    object-fit: cover;
+    object-position: 50% 42%;
+  }
+  blockquote p,
+  .two blockquote p {
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+    font-weight: 600;
+  }
+  .all-talks {
+    max-width: var(--w);
+    margin-top: 32px;
+    margin-bottom: 0;
+  }
+  .hi {
+    margin-bottom: 28px;
+  }
+
+  @media (max-width: 1100px) {
+    .hero {
+      --me: min(64vw, 500px);
+      --me-r: 2vw;
+      min-height: 0;
+    }
+    .ride {
+      position: relative;
+      inset: auto;
+      height: calc(var(--me) * 0.667);
+      margin-top: 28px;
+    }
+    .ride .train {
+      width: max(620px, 104vw - var(--train-r));
+    }
+  }
+  @media (max-width: 820px) {
+    .offers,
+    .review,
+    .posts li {
+      grid-template-columns: 1fr;
+    }
+    .proof ul {
+      flex-direction: column;
+    }
+  }
+</style>

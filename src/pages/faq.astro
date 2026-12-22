@@ -3,10 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Card from '../components/Card.astro';
 import Button from '../components/Button.astro';
-import { MVP_YEARS, MVP_TIME, EXPERIENCE_YEARS } from '../consts';
+import { AZURE_YEARS, MVP_YEARS, MVP_TIME, EXPERIENCE_YEARS } from '../consts';
 
-const pageTitle = 'FAQ | Kevin W. Griffin - .NET & Azure Expert';
-const pageDescription = `Frequently asked questions about Kevin Griffin, .NET consulting, Azure architecture, SignalR development, and working with a ${MVP_TIME}.`;
+const pageTitle = 'FAQ | Kevin Griffin, AI-first engineer';
+const pageDescription = `Frequently asked questions about Kevin Griffin, AI engineering, .NET consulting, Azure architecture, SignalR development, and working with a ${MVP_TIME}.`;
 
 // FAQ data organized by category
 // Answers use HTML for internal links
@@ -16,11 +16,12 @@ const faqCategories = [
     questions: [
       {
         question: 'Who is Kevin Griffin?',
-        answer: `Hey, that's me! I'm a ${MVP_TIME} and independent consultant running Swift Kick. I've been shipping .NET apps in production for over ${EXPERIENCE_YEARS} years, and ASP.NET Core and Azure are my bread and butter. I'm based in Virginia, where I also run the Hampton Roads .NET User Group (since 2009, if you can believe it) and founded RevolutionVA, the nonprofit behind Hampton Roads DevFest. <a href="/about">Learn more about me</a>.`,
+        answer: `Hey, that's me! I'm an AI-first engineer and ${MVP_TIME}. I help teams put AI agents to work on the software they already have. I've been building software for over ${EXPERIENCE_YEARS} years, I lead engineering at Shows On Sale, and I consult through Swift Kick. I'm based in Virginia, where I also run the Hampton Roads .NET User Group (since 2009, if you can believe it) and founded RevolutionVA, the nonprofit behind Hampton Roads DevFest. <a href="/about">Learn more about me</a>.`,
       },
       {
-        question: 'What makes Kevin Griffin qualified for .NET and Azure consulting?',
-        answer: `Here's the thing: I'm not just an advisor. I build and ship software every day, including my own SaaS products running in production. Combine that with ${MVP_YEARS} consecutive MVP awards, international speaking, and training thousands of folks through <a href="/courses">SignalR Mastery</a>, and you get someone who's seen (and fixed) a lot of things that can go wrong.`,
+        question:
+          'What makes Kevin Griffin qualified for AI engineering, .NET and Azure consulting?',
+        answer: `Here's the thing: I'm not just an advisor. I build and ship software with AI agents every day, on a team of five engineers. Combine that with ${MVP_YEARS} consecutive MVP awards, international speaking, and training thousands of folks through <a href="/courses">SignalR Mastery</a>, and you get someone who's seen (and fixed) a lot of things that can go wrong.`,
       },
       {
         question: "What is Kevin Griffin's Microsoft MVP status?",
@@ -29,7 +30,7 @@ const faqCategories = [
       {
         question: 'What does Kevin Griffin specialize in?',
         answer:
-          'ASP.NET Core, Azure cloud architecture, SignalR real-time apps, Vue.js frontends, and .NET modernization. I\'m particularly known for helping teams migrate legacy .NET Framework applications to modern .NET without everything catching fire in the process. <a href="/consulting">View my consulting services</a>.',
+          'AI engineering first: choosing the first jobs for agents, setting their limits, and building the checks their code has to pass. Beneath that, it\'s ASP.NET Core, Azure, SignalR and .NET modernization. I\'m known for helping teams migrate legacy .NET Framework applications to modern .NET without everything catching fire in the process. <a href="/consulting">View my consulting services</a>.',
       },
       {
         question: 'How can I contact Kevin Griffin?',
@@ -101,8 +102,7 @@ const faqCategories = [
     questions: [
       {
         question: 'Who should I hire for Azure consulting?',
-        answer:
-          "Someone who's already seen the ways it can go sideways. I've spent 16 years helping teams with Azure: bad service choices, surprise bills, architectures that don't scale. My goal is to help you avoid the costly mistakes I've watched other teams make. <a href=\"/consulting\">View Azure consulting services</a>.",
+        answer: `Someone who's already seen the ways it can go sideways. I've spent ${AZURE_YEARS} years helping teams with Azure: bad service choices, surprise bills, architectures that don't scale. My goal is to help you avoid the costly mistakes I've watched other teams make. <a href="/consulting">View Azure consulting services</a>.`,
       },
       {
         question: 'How do I migrate my application to Azure?',
@@ -137,7 +137,7 @@ const faqCategories = [
       {
         question: 'What types of consulting does Kevin Griffin offer?',
         answer:
-          'Three flavors: short-term projects (2-4 weeks) for architecture reviews, performance audits, or migration planning; ongoing advisory retainers for continuous guidance and code reviews; and team training workshops on .NET, Azure, SignalR, and modern development practices. Most folks start with a short-term project and then realize they want ongoing support. <a href="/consulting">View all services</a>.',
+          'AI engineering, .NET and Azure, in three flavors: short-term projects (2-4 weeks) for architecture reviews, performance audits, or migration planning; ongoing advisory retainers for continuous guidance and code reviews; and team training workshops on .NET, Azure, SignalR, and modern development practices. Most folks start with a short-term project and then realize they want ongoing support. <a href="/consulting">View all services</a>.',
       },
       {
         question: 'How much does Kevin Griffin charge for consulting?',
@@ -214,7 +214,7 @@ const faqSchema = {
   <!-- Hero Section -->
   <Hero
     title="Frequently Asked Questions"
-    subtitle="Common questions about .NET consulting, Azure architecture, SignalR development, and working with a Microsoft MVP"
+    subtitle="Common questions about AI engineering, .NET consulting, Azure architecture, SignalR development, and working with a Microsoft MVP"
     primaryCTA={{
       text: 'Schedule a Discovery Call',
       href: 'https://app.onecal.io/b/kevin-griffin/chat',

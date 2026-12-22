@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is Kevin W. Griffin's personal website and blog, built with Astro. The site was migrated from Gridsome to Astro and features a content-focused architecture with articles and documentation pages.
+This is Kevin W. Griffin's personal website and blog, built with Astro. It presents him as an AI-first engineer who helps teams put AI agents to work, with .NET and Azure consulting beneath that. The site was migrated from Gridsome to Astro and features a content-focused architecture with articles and documentation pages.
 
 ## Writing Voice
 
@@ -70,10 +70,11 @@ The site uses Astro's Content Collections API with two main collections defined 
 
 Single base layout: `src/layouts/BaseLayout.astro`
 
-- Handles all page metadata, fonts (Nunito Sans via astro-font), and structure
-- Green theme with custom Tailwind colors
-- Fixed header navigation: Consulting, Articles, Courses, Contact
-- Footer with social links and copyright
+- Handles all page metadata, fonts (Archivo and Hanken Grotesk, self-hosted; Inter on older pages), and structure
+- Blueprint colors: bright blue, navy and gold, defined in `@theme` in `src/styles/global.css`
+- Sticky header navigation: Consulting, About, Writing (`/articles`), Talks (`/timeline`), Contact
+- Footer with site links (including Courses, FAQ and Praise), social links and copyright
+- The homepage, About and Consulting pass `blueprint` to use `src/styles/blueprint.css`; other pages use Tailwind utilities
 
 ### Styling
 
@@ -117,6 +118,7 @@ Deployed to Azure Static Web Apps:
 MVP count and years of experience live in `src/consts.ts`; read the comment there before changing them. The same numbers are repeated outside the build and must be updated by hand:
 
 - `src/content/docs/SignalR-Mastery.md` frontmatter
+- `public/llms.txt`, `public/site.webmanifest` and `voice.md`
 - LinkedIn, in three separate places: headline, About, and Services
 
 ## Key Files to Understand

@@ -1,15 +1,22 @@
 ---
 import { AstroFont } from 'astro-font';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/hanken-grotesk/index.css';
+import archivoUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import hankenUrl from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import '../styles/global.css';
+import '../styles/blueprint.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
   description?: string;
+  /** Use the Blueprint page styles in src/styles/blueprint.css instead of Inter. */
+  blueprint?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, blueprint = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -35,29 +42,44 @@ const { title, description } = Astro.props;
     {description && <meta name="description" content={description} />}
     <title>{title}</title>
 
-    <AstroFont
-      config={[
-        {
-          src: [],
-          name: 'Inter',
-          googleFontsURL:
-            'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap',
-          preload: false,
-          display: 'swap',
-          selector: 'body',
-          fallback: 'sans-serif',
-        },
-      ]}
-    />
+    {
+      blueprint ? (
+        <>
+          <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={hankenUrl} as="font" type="font/woff2" crossorigin />
+        </>
+      ) : (
+        <AstroFont
+          config={[
+            {
+              src: [],
+              name: 'Inter',
+              googleFontsURL:
+                'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap',
+              preload: false,
+              display: 'swap',
+              selector: 'body',
+              fallback: 'sans-serif',
+            },
+          ]}
+        />
+      )
+    }
 
     <slot name="head" />
   </head>
   <body class="flex flex-col min-h-screen font-sans bg-background-primary text-copy-primary">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-6 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-navy focus:px-5 focus:py-2.5 focus:text-white focus:outline-3 focus:outline-white"
+    >
+      Skip to content
+    </a>
     <Header />
 
-    <div class="flex-grow">
+    <main id="main" class:list={['flex-grow', { bp: blueprint }]} tabindex="-1">
       <slot />
-    </div>
+    </main>
 
     <Footer />
   </body>

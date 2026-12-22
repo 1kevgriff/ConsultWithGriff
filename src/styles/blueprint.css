@@ -1,0 +1,209 @@
+/*
+ * Blueprint design for the homepage, About and Consulting pages.
+ * Everything is nested under .bp so the older pages keep their own styles.
+ */
+.bp {
+  --ink: var(--color-navy);
+  --track: var(--color-gold);
+  --lead: #e23d1a;
+  --sky: #d9e1ff;
+  --soft: #4a5187;
+  --hero: var(--color-blueprint);
+  --fg: var(--ink);
+  --bg: #fff;
+  --ring: var(--lead);
+  --w: 1160px;
+
+  background: #fff;
+  color: var(--ink);
+  font: 400 18px/1.6 var(--font-text);
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-stretch: 118%;
+    letter-spacing: -0.02em;
+    line-height: 1.06;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
+    font-weight: 800;
+  }
+  h2 {
+    font-size: clamp(1.8rem, 3.3vw, 2.9rem);
+    font-weight: 800;
+  }
+  h3 {
+    font-size: 1.35rem;
+    font-weight: 750;
+    line-height: 1.2;
+  }
+  p,
+  dd {
+    max-width: 56ch;
+  }
+  p {
+    margin: 0 0 1em;
+  }
+  ::selection {
+    background: var(--track);
+    color: var(--ink);
+  }
+  a {
+    text-decoration: underline;
+    text-decoration-color: var(--track);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  a:hover {
+    text-decoration-color: var(--lead);
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+  section {
+    padding: clamp(64px, 8vw, 112px) 0;
+  }
+
+  .wrap {
+    width: min(100% - 48px, var(--w));
+    margin-inline: auto;
+  }
+  .lede {
+    margin-top: 20px;
+    font-size: 1.2rem;
+  }
+  .small {
+    margin: 6px 0 0;
+    color: var(--soft);
+    font-size: 1rem;
+  }
+  .go {
+    font-weight: 700;
+  }
+  .go a {
+    display: inline-block;
+    padding: 4px 0;
+  }
+
+  /* Section backgrounds */
+  .top,
+  .hero {
+    --fg: #fff;
+    --bg: var(--hero);
+    --ring: #fff;
+    background: var(--hero);
+    color: var(--fg);
+  }
+  .gold {
+    --ring: var(--ink);
+    background: var(--track);
+  }
+  .sky {
+    background: var(--sky);
+  }
+  .navy {
+    --fg: #fff;
+    --bg: var(--ink);
+    --ring: #fff;
+    background: var(--ink);
+    color: #fff;
+  }
+  .gold a,
+  .sky a {
+    text-decoration-color: var(--ink);
+  }
+  .plain + .plain {
+    padding-top: 0;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 13px 24px;
+    border: 2px solid var(--fg);
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover,
+  .btn.alt {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .btn.alt:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  /* Two-column layouts */
+  .two {
+    display: grid;
+    grid-template-columns: 4fr 7fr;
+    gap: 24px 64px;
+  }
+  .two p:last-child {
+    margin-bottom: 0;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 6fr 5fr;
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+  .steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li + li {
+    margin-top: 28px;
+  }
+  .steps p {
+    margin: 6px 0 0;
+  }
+
+  @media (max-width: 820px) {
+    .two,
+    .stage {
+      grid-template-columns: 1fr;
+    }
+    .plain + .plain {
+      padding-top: 16px;
+    }
+  }
+  @media (max-width: 480px) {
+    .btns {
+      gap: 10px;
+    }
+    .btns .btn {
+      padding-inline: 17px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

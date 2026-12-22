@@ -1,116 +1,82 @@
 ---
-// Footer component with Navy + Gold design system
-// Azure Steel background (#1B3C59) with white text and gold hover states
-import { Icon } from 'astro-icon/components';
-
 const currentYear = new Date().getFullYear();
 
+const siteLinks = [
+  { name: 'Consulting', href: '/consulting' },
+  { name: 'Courses', href: '/courses' },
+  { name: 'Contact', href: '/contact' },
+  { name: 'FAQ', href: '/faq' },
+  { name: 'Praise', href: '/praise' },
+  { name: 'RSS', href: '/rss.xml' },
+  { name: 'Sitemap', href: '/sitemap-index.xml' },
+];
+
 const socialLinks = [
-  {
-    name: 'Email',
-    href: 'mailto:hello@consultwithgriff.com',
-    icon: 'fa6-solid:envelope',
-  },
-  {
-    name: 'X',
-    href: 'https://twitter.com/1kevgriff',
-    icon: 'fa6-brands:x-twitter',
-  },
-  {
-    name: 'Bluesky',
-    href: 'https://bsky.app/profile/consultwithgriff.com',
-    icon: 'fa6-brands:bluesky',
-  },
-  {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/1kevgriff/',
-    icon: 'fa6-brands:linkedin',
-  },
-  {
-    name: 'GitHub',
-    href: 'https://github.com/1kevgriff',
-    icon: 'fa6-brands:github',
-  },
-  {
-    name: 'YouTube',
-    href: 'https://youtube.com/swiftkick',
-    icon: 'fa6-brands:youtube',
-  },
-  {
-    name: 'Sessionize',
-    href: 'https://sessionize.com/kevingriffin/',
-    icon: 'fa6-solid:microphone',
-  },
+  { name: 'Email', href: 'mailto:hello@consultwithgriff.com' },
+  { name: 'X', href: 'https://twitter.com/1kevgriff' },
+  { name: 'Bluesky', href: 'https://bsky.app/profile/consultwithgriff.com' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/1kevgriff/' },
+  { name: 'GitHub', href: 'https://github.com/1kevgriff' },
+  { name: 'YouTube', href: 'https://youtube.com/swiftkick' },
+  { name: 'Sessionize', href: 'https://sessionize.com/kevingriffin/' },
 ];
 ---
 
-<footer class="text-white bg-navy-light">
-  <div
-    class="container flex flex-col items-center justify-between py-12 px-4 mx-auto lg:flex-row lg:px-8"
-  >
-    <!-- Left: Copyright and Links -->
-    <div class="mb-8 lg:mb-0">
-      <div class="mb-2 text-lg">Copyright {currentYear}. All rights reserved.</div>
-      <div class="flex flex-wrap gap-x-4 gap-y-2">
-        <a
-          href="/faq"
-          class="font-normal !text-white hover:!text-gold transition-colors no-underline"
-        >
-          FAQ
-        </a>
-        <span class="text-gray-400">|</span>
-        <a
-          href="/praise"
-          class="font-normal !text-white hover:!text-gold transition-colors no-underline"
-        >
-          Praise
-        </a>
-        <span class="text-gray-400">|</span>
-        <a
-          href="/rss.xml"
-          class="font-normal !text-white hover:!text-gold transition-colors no-underline"
-        >
-          RSS Feed
-        </a>
-        <span class="text-gray-400">|</span>
-        <a
-          href="/sitemap-index.xml"
-          class="font-normal !text-white hover:!text-gold transition-colors no-underline"
-        >
-          Sitemap
-        </a>
-      </div>
+<footer>
+  <div class="inner">
+    <nav aria-label="Footer">
+      {siteLinks.map((link) => <a href={link.href}>{link.name}</a>)}
+    </nav>
+    <div class="links">
+      {socialLinks.map((link) => <a href={link.href}>{link.name}</a>)}
     </div>
-
-    <!-- Right: Social Links -->
-    <ul class="flex items-center space-x-8">
-      {
-        socialLinks.map((social) => (
-          <li>
-            <a
-              href={social.href}
-              target={social.href.startsWith('http') ? '_blank' : undefined}
-              rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-              class="!text-white hover:!text-gold transition-colors"
-              aria-label={social.name}
-            >
-              <Icon name={social.icon} class="w-6 h-6" />
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+    <p>Copyright {currentYear}. All rights reserved.</p>
   </div>
 </footer>
 
 <style>
-  /* Override global link styling for footer */
-  footer a {
-    color: white;
-    text-decoration: none;
+  footer {
+    padding: 40px 0;
+    background: var(--color-navy);
+    color: #fff;
+    font: 400 18px/1.6 var(--font-text);
   }
-
-  footer a:hover {
-    text-decoration: none;
+  /* Keep the footer distinct when a page ends on a navy section */
+  :global(main:has(> .navy:last-child)) + footer {
+    border-top: 1px solid rgb(255 255 255 / 0.25);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px 40px;
+    width: min(100% - 48px, 1160px);
+    margin-inline: auto;
+  }
+  nav,
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+  }
+  a {
+    min-width: 24px;
+    padding: 4px 0;
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+  }
+  a:hover {
+    text-decoration-color: #fff;
+  }
+  a:focus-visible {
+    border-radius: 3px;
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+  p {
+    width: 100%;
+    font-size: 1rem;
   }
 </style>

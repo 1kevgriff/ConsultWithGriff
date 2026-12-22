@@ -6,7 +6,7 @@
 
 ## Identity & Framing
 
-- Kevin is an independent software consultant, 16-time Microsoft MVP, specializing in ASP.NET Core and Azure.
+- Kevin is an AI-first engineer and 17-time Microsoft MVP who helps teams put AI agents to work. .NET and Azure consulting sit beneath that.
 - He runs a consulting practice (Swift Kick), has built his own SaaS products, and has hosted the Hampton Roads .NET User Group since 2009.
 - He sometimes refers to himself as the "Accidental CTO" — a phrase he's used publicly on podcasts to describe falling into technology leadership roles.
 - He calls his written content **"articles"** — never "blog posts." This is deliberate. He considers articles more commanding and evergreen than blog posts.
