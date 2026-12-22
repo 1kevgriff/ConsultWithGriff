@@ -26,9 +26,8 @@
       "automergeType": "pr"
     },
     {
-      "description": "Node major upgrades wait until Azure Static Web Apps supports them; bump by hand",
+      "description": "Azure Static Web Apps only builds specific Node versions, so keep the 24.x range and bump by hand",
       "matchPackageNames": ["node"],
-      "matchUpdateTypes": ["major"],
       "enabled": false
     }
   ],
