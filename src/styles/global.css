@@ -1,38 +1,43 @@
 @import 'tailwindcss';
 
-/* Navy + Gold Design System - Tailwind v4 Theme */
+/* Blueprint Design System - Tailwind v4 Theme */
 @theme {
+  --color-blueprint: #2337d4;
+
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --font-text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
   /* Navy Color Palette */
-  --color-navy: #0c1b33;
-  --color-navy-light: #1b3c59;
-  --color-navy-50: #f0f4f8;
-  --color-navy-100: #d9e2ec;
-  --color-navy-200: #bcccdc;
-  --color-navy-300: #9fb3c8;
-  --color-navy-400: #829ab1;
-  --color-navy-500: #627d98;
-  --color-navy-600: #486581;
-  --color-navy-700: #334e68;
-  --color-navy-800: #243b53;
-  --color-navy-900: #1b3c59;
-  --color-navy-950: #0c1b33;
+  --color-navy: #141c5e;
+  --color-navy-light: #2337d4;
+  --color-navy-50: #f1f3ff;
+  --color-navy-100: #d9e1ff;
+  --color-navy-200: #b9c4f5;
+  --color-navy-300: #98a4e0;
+  --color-navy-400: #7580bd;
+  --color-navy-500: #5a639c;
+  --color-navy-600: #4a5187;
+  --color-navy-700: #38407a;
+  --color-navy-800: #28306d;
+  --color-navy-900: #1c2566;
+  --color-navy-950: #141c5e;
 
   /* Gold Color Palette */
-  --color-gold: #f5c518;
-  --color-gold-warm: #ffb400;
+  --color-gold: #ffc928;
+  --color-gold-warm: #ffb81a;
   --color-gold-50: #fffbeb;
   --color-gold-100: #fef3c7;
   --color-gold-200: #fde68a;
   --color-gold-300: #fcd34d;
-  --color-gold-400: #ffb400;
-  --color-gold-500: #f5c518;
+  --color-gold-400: #ffb81a;
+  --color-gold-500: #ffc928;
   --color-gold-600: #d4a017;
   --color-gold-700: #b8860b;
   --color-gold-800: #9a7209;
   --color-gold-900: #7c5e08;
 }
 
-/* Navy + Gold Design System - Theme Variables */
+/* Blueprint Design System - Theme Variables */
 
 /* Light Mode (Default) */
 .theme-light {
@@ -47,12 +52,12 @@
   --text-copy-secondary: #6b7280; /* Gray 500 - secondary text */
 
   /* Navy colors */
-  --color-navy: #0c1b33; /* Deep Navy - primary brand */
-  --color-navy-light: #1b3c59; /* Azure Steel - secondary navy */
+  --color-navy: #141c5e; /* Navy - primary brand */
+  --color-navy-light: #2337d4; /* Bright blue - secondary navy */
 
   /* Gold accents */
-  --color-gold: #f5c518; /* Premium Gold - primary accent */
-  --color-gold-warm: #ffb400; /* Amber Gold - warm accent */
+  --color-gold: #ffc928; /* Gold - primary accent */
+  --color-gold-warm: #ffb81a; /* Amber Gold - warm accent */
 
   /* Additional neutrals */
   --color-gray-700: #3f4752;
@@ -61,22 +66,22 @@
 /* Dark Mode - Navy-based theme */
 .theme-dark {
   /* Backgrounds - Navy tones */
-  --bg-background-primary: #0c1b33; /* Deep Navy */
-  --bg-background-secondary: #1b3c59; /* Azure Steel */
+  --bg-background-primary: #141c5e; /* Navy */
+  --bg-background-secondary: #2337d4; /* Bright blue */
   --bg-background-tertiary: #3f4752; /* Gray 700 */
-  --bg-background-form: #1b3c59;
+  --bg-background-form: #2337d4;
 
   /* Text - Light for contrast on navy */
   --text-copy-primary: #f8f9fa; /* Background Light - inverted */
   --text-copy-secondary: #e5e7eb; /* Gray 200 - inverted */
 
   /* Navy colors (same as light) */
-  --color-navy: #0c1b33;
-  --color-navy-light: #1b3c59;
+  --color-navy: #141c5e;
+  --color-navy-light: #2337d4;
 
   /* Gold accents (same as light) */
-  --color-gold: #f5c518;
-  --color-gold-warm: #ffb400;
+  --color-gold: #ffc928;
+  --color-gold-warm: #ffb81a;
 
   /* Additional neutrals */
   --color-gray-700: #3f4752;
@@ -99,7 +104,7 @@
 }
 
 .checkmark {
-  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.93 17.07A10 10 0 1 1 17.07 2.93 10 10 0 0 1 2.93 17.07zm12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32zM6.7 9.29L9 11.6l4.3-4.3 1.4 1.42L9 14.4l-3.7-3.7 1.4-1.42z' fill='%23F5C518'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2.93 17.07A10 10 0 1 1 17.07 2.93 10 10 0 0 1 2.93 17.07zm12.73-1.41A8 8 0 1 0 4.34 4.34a8 8 0 0 0 11.32 11.32zM6.7 9.29L9 11.6l4.3-4.3 1.4 1.42L9 14.4l-3.7-3.7 1.4-1.42z' fill='%23FFC928'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-size: 100% 100%;
   display: inline-block;
@@ -118,23 +123,23 @@
   }
 }
 
-/* Custom Link Styling - Navy + Gold theme */
+/* Custom Link Styling - Blueprint theme */
 /* Only apply to content links, not header/footer/button components */
-main a:not([data-astro-cid-vnzlvqnm]),
+.content-links a:not([data-astro-cid-vnzlvqnm]),
 .markdown-body a,
 article a {
-  color: #0c1b33; /* Deep Navy for links */
+  color: #141c5e; /* Navy for links */
   text-decoration: underline;
-  text-decoration-color: #f5c518; /* Gold underline */
+  text-decoration-color: #ffc928; /* Gold underline */
   text-underline-offset: 3px;
   transition: all 0.2s ease;
 }
 
-main a:not([data-astro-cid-vnzlvqnm]):hover,
+.content-links a:not([data-astro-cid-vnzlvqnm]):hover,
 .markdown-body a:hover,
 article a:hover {
-  color: #f5c518; /* Gold on hover */
-  text-decoration-color: #0c1b33; /* Navy underline on hover */
+  color: #2337d4; /* Bright blue on hover */
+  text-decoration-color: #141c5e; /* Navy underline on hover */
 }
 
 /* GitHub Markdown Styles */
@@ -248,7 +253,7 @@ article a:hover {
   background: linear-gradient(135deg, var(--color-gold-50) 0%, var(--color-navy-50) 100%);
   border-left: 4px solid var(--color-gold);
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(12, 27, 51, 0.08);
+  box-shadow: 0 2px 8px rgba(20, 28, 94, 0.08);
   color: var(--text-copy-primary);
   font-style: italic;
   transform: rotate(-1.5deg);
@@ -284,7 +289,7 @@ article a:hover {
   color: var(--color-navy);
 }
 
-/* Table Styles - Navy + Gold Design System */
+/* Table Styles - Blueprint Design System */
 .markdown-body table {
   border-spacing: 0;
   border-collapse: collapse;
@@ -326,7 +331,7 @@ article a:hover {
   background-color: transparent;
 }
 
-/* YouTube Embed Styles - Navy + Gold Design System */
+/* YouTube Embed Styles - Blueprint Design System */
 .markdown-body iframe[src*='youtube.com'],
 .markdown-body iframe[src*='youtu.be'] {
   display: block;
@@ -335,9 +340,9 @@ article a:hover {
   border: 4px solid var(--color-gold);
   border-radius: 12px;
   box-shadow:
-    0 4px 6px -1px rgba(12, 27, 51, 0.1),
-    0 2px 4px -1px rgba(12, 27, 51, 0.06),
-    0 0 0 1px rgba(245, 197, 24, 0.1);
+    0 4px 6px -1px rgba(20, 28, 94, 0.1),
+    0 2px 4px -1px rgba(20, 28, 94, 0.06),
+    0 0 0 1px rgba(255, 201, 40, 0.1);
   transition: all 0.3s ease;
 }
 
@@ -345,8 +350,8 @@ article a:hover {
 .markdown-body iframe[src*='youtu.be']:hover {
   transform: translateY(-2px) rotate(0.5deg);
   box-shadow:
-    0 10px 15px -3px rgba(12, 27, 51, 0.15),
-    0 4px 6px -2px rgba(12, 27, 51, 0.1),
+    0 10px 15px -3px rgba(20, 28, 94, 0.15),
+    0 4px 6px -2px rgba(20, 28, 94, 0.1),
     0 0 0 2px var(--color-gold);
 }
 
@@ -365,6 +370,7 @@ article a:hover {
 
 /* Smooth Scroll Behavior */
 html {
+  --header-height: 5rem;
   scroll-behavior: smooth;
   scroll-padding-top: 100px; /* Accounts for sticky header */
 }

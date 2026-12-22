@@ -7,9 +7,8 @@
  *
  * EXPERIENCE_YEARS counts from the start of Kevin's .NET career in 2006.
  *
- * Not covered here: the "16 years" of Azure experience in consulting.astro and
- * faq.astro is a separate number (Azure went GA in 2010) that happens to have
- * collided with the old MVP count. Don't fold it into MVP_YEARS.
+ * AZURE_YEARS is a separate number (Azure went GA in 2010). Don't fold it into
+ * MVP_YEARS or EXPERIENCE_YEARS.
  *
  * Astro can't interpolate into markdown frontmatter, so the MVP count in
  * src/content/docs/SignalR-Mastery.md has to be updated by hand.
@@ -18,5 +17,10 @@ export const MVP_YEARS = 17;
 
 export const EXPERIENCE_YEARS = 20;
 
+export const AZURE_YEARS = 16;
+
 /** "17-time Microsoft MVP" — by far the most repeated phrasing. */
 export const MVP_TIME = `${MVP_YEARS}-time Microsoft MVP`;
+
+/** Technology and Friends episode 931, linked from the homepage and Consulting page. */
+export const INTERVIEW_URL = 'https://www.youtube.com/watch?v=sL9P_Uan96M';

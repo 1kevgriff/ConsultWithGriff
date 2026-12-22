@@ -1,53 +1,71 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Card from '../components/Card.astro';
-import Button from '../components/Button.astro';
-import { Icon } from 'astro-icon/components';
-import { MVP_YEARS, MVP_TIME, EXPERIENCE_YEARS } from '../consts';
+import coaster from '../assets/tennessee-tornado.jpg';
+import cutout from '../assets/kevin-cutout.png';
+import london from '../assets/ndc-london-2023.jpg';
+import { EXPERIENCE_YEARS, MVP_TIME, MVP_YEARS } from '../consts';
+import { APPROVED_BIO } from '../data/bio';
+import { SPEAKING_COUNT } from '../data/speaking';
 
-const pageTitle = `About Kevin W. Griffin | ${MVP_YEARS}x Microsoft MVP | .NET & Azure Expert`;
-const pageDescription = `${MVP_TIME} Kevin Griffin specializes in ASP.NET Core, Azure, and modern web development. Based in Virginia, helping teams ship better software.`;
+interface Agent {
+  name: string;
+  role: string;
+  job: string;
+  link?: { href: string; text: string };
+  rule?: string;
+}
 
-const socialLinks = [
+const agents: Agent[] = [
   {
-    name: 'Email',
-    href: 'mailto:hello@consultwithgriff.com',
-    icon: 'fa6-solid:envelope',
+    name: 'Abby',
+    role: 'Chief of staff',
+    job: 'Takes my tasks from start to finish, sorts my inboxes and brings me one list of decisions each day.',
   },
   {
-    name: 'X',
-    href: 'https://twitter.com/1kevgriff',
-    icon: 'fa6-brands:x-twitter',
+    name: 'Sammy',
+    role: 'Shows On Sale',
+    job: 'Reviews pull requests, keeps the tickets straight, drafts replies when something goes stale and sends me a digest every weekday morning.',
+    rule: 'Never sends a message or changes a ticket without my OK. The one thing it can approve alone is a small code change, like a minor or patch update.',
   },
   {
-    name: 'Bluesky',
-    href: 'https://bsky.app/profile/consultwithgriff.com',
-    icon: 'fa6-brands:bluesky',
+    name: 'Ops & Cost Watch',
+    role: 'Shows On Sale',
+    job: 'Watches deployments, app health, errors, cloud spend and security.',
+    rule: "Read-only unless I ask, and it only speaks up when there's something to do.",
   },
   {
-    name: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/1kevgriff/',
-    icon: 'fa6-brands:linkedin',
+    name: 'Jimothy',
+    role: 'RevolutionVA',
+    job: "Helps run Hampton Roads DevFest: sponsor research, the event inbox, social posts and the to-do list. He also takes our plans to a council of AI personas, like a recruiter or a defense contractor, and brings back what they'd change.",
+    link: {
+      href: '/using-ai-bots-to-help-run-community-conferences',
+      text: 'How Jimothy helps run a conference',
+    },
+    rule: 'Nothing he writes goes out until a person approves it.',
   },
   {
-    name: 'GitHub',
-    href: 'https://github.com/1kevgriff',
-    icon: 'fa6-brands:github',
+    name: 'Sandra',
+    role: 'Social media',
+    job: 'My Gen Z social media expert. Drafts posts for me and the groups I run.',
   },
   {
-    name: 'YouTube',
-    href: 'https://youtube.com/swiftkick',
-    icon: 'fa6-brands:youtube',
+    name: 'LocalTechJobs',
+    role: 'Side project',
+    job: 'Runs a plain list of tech jobs for every city.',
+    link: { href: 'https://localtechjobs.com', text: 'localtechjobs.com' },
   },
   {
-    name: 'Sessionize',
-    href: 'https://sessionize.com/kevingriffin/',
-    icon: 'fa6-solid:microphone',
+    name: 'Giveaway Scout',
+    role: 'Just for fun',
+    job: 'Finds legitimate giveaways that take almost no effort to enter.',
+  },
+  {
+    name: 'City Hall',
+    role: 'Just for fun',
+    job: "Knows my city's services, taxes and local government, so I don't have to.",
   },
 ];
-
-const approvedBio = `Kevin Griffin has been running production .NET applications and teaching developers for over two decades. A ${MVP_TIME} specializing in ASP.NET Core and Azure, Kevin brings real-world experience from his own SaaS products alongside his consulting work at Swift Kick. He's hosted the Hampton Roads .NET User Group since 2009 and founded RevolutionVA, the nonprofit behind Hampton Roads DevFest. Kevin's talks blend hard-won lessons from production systems with practical advice you can use Monday morning.`;
 
 const schemaJson = {
   '@context': 'https://schema.org',
@@ -55,8 +73,8 @@ const schemaJson = {
   name: 'Kevin W. Griffin',
   givenName: 'Kevin',
   familyName: 'Griffin',
-  jobTitle: 'Independent Software Consultant',
-  description: `${MVP_TIME} specializing in ASP.NET Core and Azure. Running production .NET applications and teaching developers for over two decades.`,
+  jobTitle: 'AI-first Engineer',
+  description: `${MVP_TIME} who helps teams put AI agents to work on the software they already have. Building software for more than ${EXPERIENCE_YEARS} years.`,
   url: 'https://consultwithgriff.com/about',
   image: 'https://consultwithgriff.com/kevin_rockon.jpg',
   email: 'hello@consultwithgriff.com',
@@ -72,7 +90,7 @@ const schemaJson = {
     '@type': 'Organization',
     name: 'Swift Kick',
   },
-  knowsAbout: ['ASP.NET Core', 'Microsoft Azure', 'SignalR', 'Vue.js', '.NET Architecture'],
+  knowsAbout: ['AI engineering', 'AI agents', 'ASP.NET Core', 'Microsoft Azure', 'SignalR'],
   hasCredential: {
     '@type': 'EducationalOccupationalCredential',
     name: 'Microsoft Most Valuable Professional (MVP)',
@@ -81,388 +99,279 @@ const schemaJson = {
 };
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
+<BaseLayout
+  blueprint
+  title="About Kevin Griffin"
+  description={`Kevin Griffin has built software for more than ${EXPERIENCE_YEARS} years. Today he builds with a team of AI agents and helps other teams work the same way.`}
+>
   <Fragment slot="head">
     <link rel="canonical" href="https://consultwithgriff.com/about" />
     <script type="application/ld+json" set:html={JSON.stringify(schemaJson)} />
   </Fragment>
 
-  <!-- Hero Section -->
-  <Hero
-    title="Kevin W. Griffin"
-    subtitle={`${MVP_YEARS}-Time Microsoft MVP | .NET Architect | Azure Expert`}
-    imageSrc="/kevin_rockon.jpg"
-    imageAlt="Kevin W. Griffin - Microsoft MVP"
-    primaryCTA={{
-      text: 'Work With Me',
-      href: '/consulting',
-    }}
-    secondaryCTA={{ text: 'Get in Touch', href: '/contact' }}
-  />
-
-  <!-- Professional Summary Section -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl lg:text-4xl font-bold text-navy mb-8 text-center">
-          Building Software That Lasts
-        </h2>
-        <div class="prose prose-lg max-w-none text-gray-700">
-          <p class="text-xl leading-relaxed mb-6">
-            For over {EXPERIENCE_YEARS} years, I've been helping teams build, scale, and maintain software
-            that actually works in production. Not just code that compiles, but systems that handle real-world
-            traffic, survive unexpected failures, and evolve with your business.
-          </p>
-          <p class="text-lg leading-relaxed mb-6">
-            My journey started in the early days of .NET, and I've been along for the entire ride:
-            from Web Forms to MVC, from on-premise servers to cloud-native architectures, from
-            monoliths to microservices (and sometimes back to well-designed monoliths).
-          </p>
-          <p class="text-lg leading-relaxed">
-            Today, I split my time between consulting with teams who need experienced hands on their
-            toughest problems, building my own SaaS products, and teaching developers through
-            courses and conference talks. Every project I take on informs the others, keeping my
-            advice grounded in what actually works, not just what sounds good in theory.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Credentials & Recognition Section -->
-  <section class="py-20 bg-gray-50">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-navy mb-12 text-center">Recognition & Credentials</h2>
-        <div class="grid md:grid-cols-3 gap-8">
-          <Card variant="white">
-            <div class="text-4xl mb-4">🏆</div>
-            <h3 class="text-xl font-bold text-navy mb-3">{MVP_YEARS}x Microsoft MVP</h3>
-            <p class="text-gray-700">
-              I've been awarded the MVP {MVP_YEARS} years in a row, and I'm still a little surprised each
-              time. It means I get early access to what Microsoft's building next and direct lines to
-              the .NET product teams.
-            </p>
-          </Card>
-          <Card variant="white">
-            <div class="text-4xl mb-4">🎤</div>
-            <h3 class="text-xl font-bold text-navy mb-3">Conference Speaker</h3>
-            <p class="text-gray-700">
-              I've been giving talks at conferences and user groups for over a decade. Expect real
-              production stories, including the parts that didn't go to plan.
-            </p>
-          </Card>
-          <Card variant="white">
-            <div class="text-4xl mb-4">🎓</div>
-            <h3 class="text-xl font-bold text-navy mb-3">Course Creator</h3>
-            <p class="text-gray-700">
-              I built SignalR Mastery because I kept answering the same questions in consulting
-              gigs. Thousands of developers have taken it, and honestly, it's the course I wish
-              existed when I was figuring this stuff out.
-            </p>
-          </Card>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Expertise Areas Section -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl lg:text-4xl font-bold text-navy mb-4 text-center">Core Expertise</h2>
-        <p class="text-xl text-gray-700 mb-12 text-center max-w-3xl mx-auto">
-          Here's what I've spent the last two decades getting really, really good at.
+  <div class="top">
+    <div class="wrap intro">
+      <div class="text">
+        <h1>i write software. these days, agents write a lot of it with me.</h1>
+        <p class="lede">
+          I'm Kevin Griffin. I've been building software for more than {EXPERIENCE_YEARS} years, and I've
+          been a Microsoft MVP for {MVP_YEARS} of them. Today I work with a team of AI agents that help
+          me build products, run events and keep up with my inbox.
         </p>
-
-        <div class="grid md:grid-cols-2 gap-8">
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">.NET Architecture</h3>
-            <p class="text-gray-700 mb-4">
-              From legacy .NET Framework modernization to cutting-edge .NET 9 applications. Clean
-              Architecture, Domain-Driven Design, and pragmatic patterns that teams can actually
-              maintain.
-            </p>
-            <p class="text-sm text-gray-500">
-              .NET 9, ASP.NET Core, Minimal APIs, Entity Framework Core, Dapper
-            </p>
-          </Card>
-
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">Microsoft Azure</h3>
-            <p class="text-gray-700 mb-4">
-              Cloud architecture that scales with your business, not your credit card. I help teams
-              make smart choices about Azure services and avoid the costly mistakes I've seen others
-              make.
-            </p>
-            <p class="text-sm text-gray-500">
-              App Service, Functions, Container Apps, Azure SQL, Cosmos DB, SignalR Service
-            </p>
-          </Card>
-
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">Modern Web Development</h3>
-            <p class="text-gray-700 mb-4">
-              Vue.js frontends backed by .NET APIs. I build full-stack applications where the
-              frontend and backend complement each other, with clean separation that lets teams move
-              independently.
-            </p>
-            <p class="text-sm text-gray-500">Vue 3, TypeScript, Tailwind CSS, ASP.NET Core APIs</p>
-          </Card>
-
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">Real-Time Applications</h3>
-            <p class="text-gray-700 mb-4">
-              SignalR is my specialty. From chat applications to live dashboards to collaborative
-              editing, I've built real-time features that handle thousands of concurrent
-              connections.
-            </p>
-            <p class="text-sm text-gray-500">SignalR, Azure SignalR Service, WebSockets</p>
-          </Card>
-        </div>
       </div>
+      <Image
+        src={cutout}
+        alt="Kevin Griffin laughing, in a navy and gold shirt"
+        loading="eager"
+        fetchpriority="high"
+        widths={[500, 750, 1000, 1500]}
+        sizes="(max-width: 820px) 100vw, 470px"
+      />
     </div>
-  </section>
+  </div>
 
-  <!-- Community Involvement Section -->
-  <section class="py-20 bg-navy-light">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-white mb-12 text-center">Community Involvement</h2>
-        <div class="grid md:grid-cols-2 gap-8">
-          <Card variant="navy">
-            <h3 class="text-xl font-bold mb-3">Hampton Roads User Groups</h3>
-            <p class="text-gray-200 mb-4">
-              I've been running the Hampton Roads .NET User Group since 2009. That's a lot of pizza
-              and presentations. Monthly meetings, guest speakers, and a community where it doesn't
-              matter if you're a junior dev or a principal engineer. Everyone's welcome.
-            </p>
-            <div class="flex flex-wrap gap-4">
-              <a
-                href="https://www.meetup.com/hampton-roads-net-users-group/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gold hover:text-gold-warm font-semibold"
-              >
-                .NET User Group →
-              </a>
-              <a
-                href="https://www.meetup.com/hampton-roads-azure-users-group/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gold hover:text-gold-warm font-semibold"
-              >
-                Azure User Group →
-              </a>
-            </div>
-          </Card>
-
-          <Card variant="navy">
-            <h3 class="text-xl font-bold mb-3">RevolutionVA</h3>
-            <p class="text-gray-200 mb-4">
-              I started RevolutionVA because Hampton Roads deserved better tech events. It's the
-              nonprofit behind Hampton Roads DevFest and RevolutionConf: real conferences with real
-              speakers, right here in our backyard.
-            </p>
-            <div class="flex flex-wrap gap-4">
-              <a
-                href="https://revolutionva.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gold hover:text-gold-warm font-semibold"
-              >
-                RevolutionVA →
-              </a>
-              <a
-                href="https://hrdevfest.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gold hover:text-gold-warm font-semibold"
-              >
-                HR DevFest →
-              </a>
-              <a
-                href="https://revolutionconf.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gold hover:text-gold-warm font-semibold"
-              >
-                RevolutionConf →
-              </a>
-            </div>
-          </Card>
-
-          <Card variant="navy">
-            <h3 class="text-xl font-bold mb-3">Conference Speaking</h3>
-            <p class="text-gray-200 mb-4">
-              I speak regularly at conferences and user groups across the country. Topics range from
-              SignalR deep-dives to architecture patterns to lessons learned from production
-              systems.
-            </p>
-            <div class="flex flex-wrap gap-4">
-              <a href="/timeline" class="text-gold hover:text-gold-warm font-semibold">
-                View full timeline →
-              </a>
-              <a
-                href="https://sessionize.com/kevingriffin/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-gold hover:text-gold-warm font-semibold"
-              >
-                Sessionize profile →
-              </a>
-            </div>
-          </Card>
-
-          <Card variant="navy">
-            <h3 class="text-xl font-bold mb-3">SignalR Mastery</h3>
-            <p class="text-gray-200 mb-4">
-              My flagship course teaching developers how to build real-time applications with
-              SignalR. Thousands of developers have used this course to add real-time features to
-              their applications.
-            </p>
-            <a href="/courses" class="text-gold hover:text-gold-warm font-semibold">
-              Explore courses →
-            </a>
-          </Card>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Press Kit / Bio Section -->
-  <section class="py-20 bg-gray-50">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-navy mb-4 text-center">
-          For Press & Speaking Engagements
-        </h2>
-        <p class="text-lg text-gray-700 mb-12 text-center">
-          Resources for event organizers, podcast hosts, and media inquiries.
+  <section class="sky">
+    <div class="wrap two">
+      <h2>how i got here</h2>
+      <div>
+        <p>
+          I started in the early days of .NET and stayed for the whole ride: Web Forms to MVC,
+          office servers to Azure, monoliths to microservices and sometimes back again. I consulted,
+          taught courses and built products of my own.
         </p>
+        <p>
+          For more than 10 years I've also worked on Shows On Sale, software for ticket brokers.
+          Today I lead engineering there on a team of five, me included, and we write the code with
+          Claude Code and Codex.
+        </p>
+        <p>
+          Somewhere along the way I learned that writing the code is rarely the hard part. The hard
+          part is keeping it running and making sure someone else can understand it.
+        </p>
+        <p>Agents make the writing faster. They don't make that part go away.</p>
+      </div>
+    </div>
+  </section>
 
-        <div class="grid md:grid-cols-2 gap-8 mb-12">
-          <Card variant="white" hover={false}>
-            <h3 class="text-xl font-bold text-navy mb-4">Professional Headshot</h3>
-            <p class="text-gray-700 mb-4">
-              High-resolution headshot suitable for event programs, slides, and promotional
-              materials.
-            </p>
-            <a
-              href="/kevin_rockon.jpg"
-              download="kevin-griffin-headshot.jpg"
-              class="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors"
-            >
-              <Icon name="fa6-solid:download" class="w-4 h-4 mr-2" />
-              Download Headshot
-            </a>
-          </Card>
-
-          <Card variant="white" hover={false}>
-            <h3 class="text-xl font-bold text-navy mb-4">Speaker Profile</h3>
-            <p class="text-gray-700 mb-4">
-              Full speaker profile with session abstracts, past talks, and booking information on
-              Sessionize.
-            </p>
-            <a
-              href="https://sessionize.com/kevingriffin/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors"
-            >
-              <Icon name="fa6-solid:microphone" class="w-4 h-4 mr-2" />
-              View Sessionize Profile
-            </a>
-          </Card>
-        </div>
-
-        <Card variant="light" hover={false}>
-          <h3 class="text-xl font-bold text-navy mb-4">Approved Bio</h3>
-          <p class="text-gray-700 mb-4 leading-relaxed" id="approved-bio">
-            {approvedBio}
+  <section>
+    <div class="wrap two">
+      <h2>how i work with agents</h2>
+      <ul class="steps">
+        <li>
+          <h3>Decide up front</h3>
+          <p>
+            An agent that stops to ask a question has stopped working. I settle permissions and
+            judgment calls before it starts. I learned that when my .NET Conf livetweeter stopped on
+            Day 2 to ask me something, and everything stopped with it.{' '}
+            <a href="/how-i-livetweeted-dotnet-conf-without-watching-it">Read the whole story</a>
           </p>
-          <button
-            id="copy-bio-button"
-            class="inline-flex items-center text-navy font-semibold hover:text-gold transition-colors cursor-pointer"
-          >
-            <Icon name="fa6-solid:copy" class="w-4 h-4 mr-2" />
-            <span id="copy-bio-text">Copy Bio</span>
-          </button>
-        </Card>
+        </li>
+        <li>
+          <h3>Give every agent a limit</h3>
+          <p>One drafts but never sends. One watches but never touches.</p>
+        </li>
+        <li>
+          <h3>Own the result</h3>
+          <p>If an agent does it under my name, it's my responsibility.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="agents" class="sky">
+    <div class="wrap">
+      <h2>meet the agents</h2>
+      <p class="lede">
+        Here are eight of them. Two work at Shows On Sale, where I lead engineering. The rest help
+        with my inbox, my community work and the odd giveaway.
+      </p>
+      <ul class="crew">
+        {
+          agents.map((agent) => (
+            <li>
+              <div>
+                <h3>{agent.name}</h3>
+                <p class="small">{agent.role}</p>
+              </div>
+              <div>
+                <p>
+                  {agent.job} {agent.link && <a href={agent.link.href}>{agent.link.text}</a>}
+                </p>
+                {agent.rule && (
+                  <p class="rule">
+                    <b>The rule:</b> {agent.rule}
+                  </p>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="gold">
+    <div class="wrap bring">
+      <Image
+        class="photo"
+        src={london}
+        alt="Kevin speaking at NDC London 2023"
+        widths={[480, 800, 1400]}
+        sizes="(max-width: 820px) 100vw, 650px"
+      />
+      <div>
+        <h2>what i bring to a team</h2>
+        <p class="lede">
+          I've made the mistakes with real software and real users. I can tell you where agents earn
+          their keep, where they need a tighter leash and which work should stay with a person.
+        </p>
+        <p class="go"><a href="/consulting">How I work with clients</a></p>
       </div>
     </div>
   </section>
 
-  <!-- Connect Section -->
-  <section class="py-20 bg-gold">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl lg:text-4xl font-bold text-navy mb-6">Let's Connect</h2>
-        <p class="text-xl text-navy mb-8">
-          Whether you have a project in mind, want to book me for a talk, or just want to say hello,
-          I'd love to hear from you.
+  <section>
+    <div class="wrap two">
+      <h2>the community part</h2>
+      <div>
+        <p>
+          I've run the Hampton Roads .NET User Group since 2009. I founded RevolutionVA, the
+          nonprofit behind Hampton Roads DevFest and RevolutionConf.
         </p>
+        <p>
+          I've spoken at {SPEAKING_COUNT} events, and I created SignalR Mastery, a course thousands of
+          developers have taken.
+        </p>
+      </div>
+    </div>
+  </section>
 
-        <!-- Social Links -->
-        <div class="flex flex-wrap justify-center gap-6 mb-10">
-          {
-            socialLinks.map((social) => (
-              <a
-                href={social.href}
-                target={social.href.startsWith('http') ? '_blank' : undefined}
-                rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                class="flex items-center gap-2 text-navy hover:text-navy-light transition-colors"
-                aria-label={social.name}
-              >
-                <Icon name={social.icon} class="w-6 h-6" />
-                <span class="font-semibold">{social.name}</span>
-              </a>
-            ))
-          }
-        </div>
-
-        <Button
-          href="/contact"
-          variant="primary"
-          size="lg"
-          class="!bg-navy !text-gold border-2 border-navy hover:!bg-navy-light"
-        >
-          Send Me a Message
-        </Button>
-
-        <p class="text-sm text-navy mt-6 opacity-80">
-          Or email me directly at{' '}
-          <a href="mailto:hello@consultwithgriff.com" class="underline hover:text-navy-light">
-            hello@consultwithgriff.com
+  <section class="sky">
+    <div class="wrap two">
+      <h2>for press and speaking engagements</h2>
+      <div>
+        <h3>Approved bio</h3>
+        <p id="approved-bio" class="approved-bio">{APPROVED_BIO}</p>
+        <div class="btns">
+          <button id="copy-bio-button" class="btn" type="button">Copy bio</button>
+          <a class="btn alt" href="/kevin-griffin-headshot-gold-2000.jpg" download>
+            Download headshot
           </a>
+        </div>
+        <p id="copy-bio-status" class="sr-only" role="status"></p>
+        <p class="go press-links">
+          <a href="/bio">More headshot sizes</a>
+          <a href="https://sessionize.com/kevingriffin/">Sessionize profile</a>
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="navy">
+    <div class="wrap stage">
+      <Image
+        class="photo"
+        src={coaster}
+        alt="Kevin with his arms up on the Tennessee Tornado roller coaster at Dollywood"
+        widths={[480, 800, 1400]}
+        sizes="(max-width: 820px) 100vw, 600px"
+      />
+      <div>
+        <h2>off the clock</h2>
+        <p class="lede">
+          I'm a husband, a dad to three boys and a <a href="/coasters">roller coaster nut</a>.
+        </p>
+        <div class="btns"><a class="btn" href="/contact">say hi</a></div>
       </div>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const copyButton = document.getElementById('copy-bio-button');
-    const copyText = document.getElementById('copy-bio-text');
-    const bioElement = document.getElementById('approved-bio');
+  const button = document.getElementById('copy-bio-button');
+  const status = document.getElementById('copy-bio-status');
+  const bio = document.getElementById('approved-bio')?.textContent ?? '';
 
-    if (copyButton && copyText && bioElement) {
-      copyButton.addEventListener('click', async () => {
-        const bioText = bioElement.textContent || '';
-        try {
-          await navigator.clipboard.writeText(bioText);
-          copyText.textContent = 'Copied!';
-          setTimeout(() => {
-            copyText.textContent = 'Copy Bio';
-          }, 2000);
-        } catch (err) {
-          copyText.textContent = 'Failed to copy';
-          setTimeout(() => {
-            copyText.textContent = 'Copy Bio';
-          }, 2000);
-        }
-      });
+  button?.addEventListener('click', async () => {
+    let message = 'Copied!';
+    try {
+      await navigator.clipboard.writeText(bio);
+    } catch {
+      message = 'Copy failed';
     }
+    button.textContent = message;
+    if (status) status.textContent = message;
+    setTimeout(() => {
+      button.textContent = 'Copy bio';
+      if (status) status.textContent = '';
+    }, 2000);
   });
 </script>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 40px;
+    align-items: end;
+    padding-top: clamp(24px, 4vw, 56px);
+  }
+  .intro img {
+    width: 100%;
+    height: auto;
+  }
+  .text {
+    padding-bottom: clamp(40px, 6vw, 80px);
+  }
+
+  .crew {
+    margin: 44px 0 0;
+  }
+  .crew li {
+    display: grid;
+    grid-template-columns: 4fr 7fr;
+    gap: 8px 64px;
+    padding: 26px 0;
+    border-top: 2px solid var(--ink);
+  }
+  .crew h3 {
+    font-size: 1.5rem;
+  }
+  .crew p {
+    margin: 0;
+  }
+  .crew .small {
+    margin-top: 4px;
+  }
+  .crew .rule {
+    margin-top: 10px;
+  }
+
+  .bring {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .approved-bio {
+    margin-top: 12px;
+  }
+  .press-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin-top: 24px;
+  }
+
+  @media (max-width: 820px) {
+    .intro,
+    .crew li,
+    .bring {
+      grid-template-columns: 1fr;
+    }
+    .text {
+      padding-bottom: 0;
+    }
+  }
+</style>

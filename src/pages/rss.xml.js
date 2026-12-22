@@ -9,8 +9,8 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'Kevin W. Griffin - Azure & .NET Architect',
-    description: `Articles on ASP.NET Core, Microsoft Azure, SignalR, and modern web development from a ${MVP_TIME}.`,
+    title: 'Kevin Griffin | AI-first engineer',
+    description: `Articles on AI agents, .NET, Azure and running software from a ${MVP_TIME}.`,
     site: context.site,
     items: sortedPosts.map((post) => ({
       title: post.data.title,

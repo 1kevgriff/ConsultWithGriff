@@ -3,11 +3,10 @@ import { Icon } from 'astro-icon/components';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Card from '../components/Card.astro';
 import { MVP_YEARS, MVP_TIME } from '../consts';
+import { APPROVED_BIO } from '../data/bio';
 
 const pageTitle = 'Bio | Kevin W. Griffin';
-const pageDescription = `Approved bio, headshot, and social links for Kevin W. Griffin, a ${MVP_TIME} specializing in ASP.NET Core and Azure.`;
-
-const approvedBio = `Kevin Griffin has been running production .NET applications and teaching developers for over two decades. A ${MVP_TIME} specializing in ASP.NET Core and Azure, Kevin brings real-world experience from his own SaaS products alongside his consulting work at Swift Kick. He's hosted the Hampton Roads .NET User Group since 2009 and founded RevolutionVA, the nonprofit behind Hampton Roads DevFest. Kevin's talks blend hard-won lessons from production systems with practical advice you can use Monday morning.`;
+const pageDescription = `Approved bio, headshot, and social links for Kevin W. Griffin, an AI-first engineer and ${MVP_TIME} who helps teams put AI agents to work.`;
 
 // Each row displays exactly what its Copy button puts on the clipboard (WYSIWYG).
 const socials = [
@@ -94,8 +93,8 @@ const schemaJson = {
   name: 'Kevin W. Griffin',
   givenName: 'Kevin',
   familyName: 'Griffin',
-  jobTitle: 'Independent Software Consultant',
-  description: approvedBio,
+  jobTitle: 'AI-first Engineer',
+  description: APPROVED_BIO,
   url: 'https://consultwithgriff.com/bio',
   image: 'https://consultwithgriff.com/kevin_rockon.jpg',
   email: 'hello@consultwithgriff.com',
@@ -111,7 +110,14 @@ const schemaJson = {
     '@type': 'Organization',
     name: 'Swift Kick',
   },
-  knowsAbout: ['ASP.NET Core', 'Microsoft Azure', 'SignalR', '.NET Architecture'],
+  knowsAbout: [
+    'AI engineering',
+    'AI agents',
+    'ASP.NET Core',
+    'Microsoft Azure',
+    'SignalR',
+    '.NET Architecture',
+  ],
 };
 ---
 
@@ -125,7 +131,7 @@ const schemaJson = {
     <script type="application/ld+json" set:html={JSON.stringify(schemaJson)} />
   </Fragment>
 
-  <main class="bg-white py-14 lg:py-20">
+  <div class="bg-white py-14 lg:py-20">
     <div class="container mx-auto px-4">
       <div class="mx-auto max-w-2xl">
         <p class="mb-8 text-center text-sm font-bold uppercase tracking-wide text-navy">
@@ -142,7 +148,7 @@ const schemaJson = {
           />
           <h1 class="mt-6 text-3xl font-bold text-navy lg:text-4xl">Kevin W. Griffin</h1>
           <p class="mt-2 text-lg text-gray-600">
-            {MVP_YEARS}-time Microsoft MVP &middot; ASP.NET Core, Azure &amp; SignalR
+            {MVP_YEARS}-time Microsoft MVP &middot; AI engineering, .NET &amp; Azure
           </p>
           <div class="mt-6 w-full max-w-md rounded-2xl border border-gray-200 p-4 text-left sm:p-5">
             <p
@@ -183,14 +189,14 @@ const schemaJson = {
             <button
               id="copy-bio-button"
               type="button"
-              data-copy={approvedBio}
+              data-copy={APPROVED_BIO}
               class="inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border-2 border-navy px-4 py-2 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white focus:outline-none focus:ring-4 focus:ring-navy/30"
             >
               <Icon name="fa6-solid:copy" class="h-4 w-4" aria-hidden="true" />
               <span data-copy-label>Copy bio</span>
             </button>
           </div>
-          <p class="text-lg leading-relaxed text-gray-700">{approvedBio}</p>
+          <p class="text-lg leading-relaxed text-gray-700">{APPROVED_BIO}</p>
         </Card>
 
         <!-- Social & contact -->
@@ -245,23 +251,20 @@ const schemaJson = {
         <p id="copy-status" class="sr-only" role="status" aria-live="polite"></p>
       </div>
     </div>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>
-  /* The global `main a` rule forces navy text + a gold underline on every
-     link in <main>. Opt these button/handle links out so they keep their
-     intended colors and stay legible. */
-  main a.presskit-cta,
-  main a.presskit-cta:hover {
+  a.presskit-cta,
+  a.presskit-cta:hover {
     color: var(--color-navy);
     text-decoration: none;
   }
-  main a.presskit-link {
+  a.presskit-link {
     color: var(--color-gray-700, #374151);
     text-decoration: none;
   }
-  main a.presskit-link:hover {
+  a.presskit-link:hover {
     color: var(--color-navy);
     text-decoration: underline;
     text-decoration-color: var(--color-gold);

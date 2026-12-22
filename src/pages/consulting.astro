@@ -1,422 +1,193 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Hero from '../components/Hero.astro';
-import Card from '../components/Card.astro';
-import Button from '../components/Button.astro';
-import { MVP_YEARS, MVP_TIME, EXPERIENCE_YEARS } from '../consts';
+import ContactBand from '../components/ContactBand.astro';
+import InterviewVideo from '../components/InterviewVideo.astro';
+import TeamNames from '../components/TeamNames.astro';
+import { AZURE_YEARS, EXPERIENCE_YEARS, INTERVIEW_URL } from '../consts';
 
-const pageTitle = `Expert .NET & Azure Consulting | ${MVP_YEARS}x Microsoft MVP | Kevin Griffin`;
-const pageDescription = `Independent consulting for ASP.NET Core, Azure cloud architecture, and application modernization. ${MVP_TIME} with ${EXPERIENCE_YEARS} years experience helping teams ship better software faster.`;
+const services = [
+  {
+    title: 'Choose the first jobs',
+    text: "We look at how your team works and find the jobs an agent can take on now, and the ones it shouldn't touch.",
+  },
+  {
+    title: 'Set the limits',
+    text: "We decide what each agent can do alone, what needs a person's OK and what's off the table.",
+  },
+  {
+    title: 'Review what comes back',
+    text: 'We build the checks that agent-written code has to pass before it ships.',
+  },
+  {
+    title: 'Make sense of old code',
+    text: 'When nobody remembers how a system works, agents can help us find out before we change it.',
+  },
+];
+
+const process = [
+  {
+    title: 'We talk for 30 minutes',
+    text: "It's free. You explain what's going on, and I tell you honestly whether I can help.",
+  },
+  {
+    title: 'You get a proposal within 48 hours',
+    text: 'Clear scope, a fixed price and what you can expect at the end.',
+  },
+  {
+    title: 'I work with your team',
+    text: 'In your chat, your code reviews and your pull requests.',
+  },
+  {
+    title: "I leave, and you're fine",
+    text: "We're done when your team can run everything without me.",
+  },
+];
 ---
 
-<BaseLayout title={pageTitle} description={pageDescription}>
+<BaseLayout
+  blueprint
+  title="AI engineering, .NET and Azure consulting | Kevin Griffin"
+  description="AI engineering, .NET and Azure consulting with Kevin Griffin. Put agents to work on the software you already have, with limits you set first."
+>
   <Fragment slot="head">
     <link rel="canonical" href="https://consultwithgriff.com/consulting" />
   </Fragment>
 
-  <!-- Hero Section -->
-  <Hero
-    title="Stop Wrestling With Your Architecture — Start Shipping"
-    subtitle="You didn't hire your dev team to fight infrastructure problems. I help you fix what's broken, modernize what's holding you back, and get back to building features that matter."
-    imageSrc="/kevin_rockon.jpg"
-    imageAlt="Kevin W. Griffin - Microsoft MVP"
-    audienceFilter="For founders, CTOs, and dev teams dealing with scaling pain, legacy migration, or Azure bills that make you wince."
-    primaryCTA={{
-      text: 'Schedule a free discovery call',
-      href: 'https://app.onecal.io/b/kevin-griffin/chat',
-    }}
-    secondaryCTA={{ text: 'View My Courses', href: '/courses' }}
-    microcopy="No pitch. No pressure. You'll leave with clarity on what's possible — whether or not we work together."
-  />
+  <div class="top">
+    <div class="wrap intro">
+      <h1>put agents to work on the software you already have.</h1>
+      <p class="lede">
+        I'm Kevin. I lead a team of five engineers who build with AI agents every day. I can help
+        your team do the same, with limits you set before the work starts.
+      </p>
+      <div class="btns"><a class="btn" href="/contact">tell me about your project</a></div>
+    </div>
+  </div>
 
-  <!-- Trust & Credibility Section -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <Card variant="light" class="text-center">
-          <h2 class="text-3xl font-bold text-navy mb-8">
-            Why Teams Trust Me With Their Critical Projects
-          </h2>
-          <div class="grid md:grid-cols-3 gap-8 text-left">
-            <div>
-              <div class="text-4xl mb-3">🏆</div>
-              <h3 class="font-bold text-navy mb-2">
-                {MVP_YEARS} Consecutive Years as Microsoft MVP
-              </h3>
-              <p class="text-gray-700">
-                Not just recognized — engaged. I contribute to the .NET community, beta test new
-                features, and know what's coming before it's announced. You get access to that
-                knowledge.
-              </p>
-            </div>
-            <div>
-              <div class="text-4xl mb-3">💼</div>
-              <h3 class="font-bold text-navy mb-2">
-                {EXPERIENCE_YEARS} Years of "We Need This Yesterday"
-              </h3>
-              <p class="text-gray-700">
-                I've migrated apps under production load, rescued projects past deadline, and built
-                systems that handle traffic spikes without pager alerts. I've seen most problems
-                before — which means faster solutions for you.
-              </p>
-            </div>
-            <div>
-              <div class="text-4xl mb-3">🎓</div>
-              <h3 class="font-bold text-navy mb-2">I Don't Just Fix Things — I Explain Them</h3>
-              <p class="text-gray-700">
-                Courses like SignalR Mastery have trained thousands of developers. When I consult,
-                your team learns alongside the work. You'll never be stuck saying "only Kevin
-                understands this."
-              </p>
-            </div>
-          </div>
-        </Card>
-      </div>
+  <section class="teams">
+    <div class="wrap">
+      <h2>teams i've worked with</h2>
+      <TeamNames />
     </div>
   </section>
 
-  <!-- Who This Is For Section -->
-  <section class="py-16 bg-gray-50">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-3xl mx-auto">
-        <h2 class="text-2xl lg:text-3xl font-bold text-navy mb-6 text-center">
-          This Is For You If...
-        </h2>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div class="flex items-start gap-3">
-            <span class="text-gold text-xl">✓</span>
-            <p class="text-gray-700">Your .NET app is growing faster than your architecture</p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="text-gold text-xl">✓</span>
-            <p class="text-gray-700">Azure costs are climbing without clear explanation</p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="text-gold text-xl">✓</span>
-            <p class="text-gray-700">
-              Your team spends more time fighting fires than building features
-            </p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="text-gold text-xl">✓</span>
-            <p class="text-gray-700">
-              You're stuck between "rewrite everything" and "keep patching"
-            </p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="text-gold text-xl">✓</span>
-            <p class="text-gray-700">
-              You need someone who can both solve the problem AND teach your team
-            </p>
-          </div>
-          <div class="flex items-start gap-3">
-            <span class="text-gold text-xl">✓</span>
-            <p class="text-gray-700">
-              You want a consultant who won't create dependency on themselves
-            </p>
-          </div>
-        </div>
-      </div>
+  <section class="navy">
+    <div class="wrap two">
+      <h2>ai engineering</h2>
+      <ul class="steps">
+        {
+          services.map((service) => (
+            <li>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
-  <!-- Services Section -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl lg:text-4xl font-bold text-navy mb-4 text-center">
-          How I Can Help Your Team
-        </h2>
-        <p class="text-xl text-gray-700 mb-12 text-center max-w-3xl mx-auto">
-          Whether you're modernizing a legacy app, architecting for the cloud, or need expert
-          guidance on .NET best practices — I've got you covered.
-        </p>
-
-        <div class="grid lg:grid-cols-2 gap-8">
-          <!-- Service 1: .NET Architecture -->
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">
-              Will This Architecture Survive Your Series B?
-            </h3>
-            <p class="text-gray-700 mb-4 leading-relaxed">
-              Whether you're stuck on .NET Framework 4.x or want to leverage .NET 9's latest
-              features, I'll help you build maintainable, performant applications your team will
-              love working with.
-            </p>
-
-            <h4 class="font-semibold text-navy mb-2">What I Help With:</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4 space-y-1">
-              <li>Modernize legacy .NET Framework → .NET 9+</li>
-              <li>Design microservices or modular monoliths</li>
-              <li>Performance optimization & profiling</li>
-              <li>Code review & architecture consultation</li>
-            </ul>
-
-            <h4 class="font-semibold text-navy mb-2">Technologies:</h4>
-            <p class="text-sm text-gray-600">
-              .NET 9+, Minimal APIs, Clean Architecture, CQRS, MediatR, Entity Framework Core,
-              Dapper, Docker
-            </p>
-          </Card>
-
-          <!-- Service 2: Azure -->
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">
-              Azure Costs Spiraling? Let's Fix That.
-            </h3>
-            <p class="text-gray-700 mb-4 leading-relaxed">
-              Cloud costs spiral fast. I'll design Azure solutions that scale with your business,
-              not your credit card. 16 years helping teams leverage Azure effectively.
-            </p>
-
-            <h4 class="font-semibold text-navy mb-2">What I Help With:</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4 space-y-1">
-              <li>Cloud migration planning & execution</li>
-              <li>Serverless architecture design</li>
-              <li>Cost analysis & optimization</li>
-              <li>Multi-region deployment strategies</li>
-              <li>Security & compliance guidance</li>
-            </ul>
-
-            <h4 class="font-semibold text-navy mb-2">Technologies:</h4>
-            <p class="text-sm text-gray-600">
-              Azure App Service, Functions, Container Apps, Azure SQL, Cosmos DB, SignalR Service,
-              Application Insights, GitHub Actions
-            </p>
-          </Card>
-
-          <!-- Service 3: Web Development -->
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">Vue.js + .NET: A Powerful Combination</h3>
-            <p class="text-gray-700 mb-4 leading-relaxed">
-              Modern frontends deserve modern tooling. I build Vue 3 SPAs backed by ASP.NET Core
-              APIs — a clean separation that lets your frontend and backend teams move independently
-              without stepping on each other. Your users get a fast, polished app. Your developers
-              get their sanity back.
-            </p>
-
-            <h4 class="font-semibold text-navy mb-2">What I Help With:</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4 space-y-1">
-              <li>Vue 3 SPA + ASP.NET Core API architecture</li>
-              <li>Real-time features with SignalR</li>
-              <li>Frontend performance optimization</li>
-              <li>Team training on modern web stack</li>
-            </ul>
-
-            <h4 class="font-semibold text-navy mb-2">Technologies:</h4>
-            <p class="text-sm text-gray-600">
-              Vue 3, TypeScript, Tailwind CSS, SignalR, ASP.NET Core APIs
-            </p>
-          </Card>
-
-          <!-- Service 4: Performance -->
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">Your App Is Slow. Here's Exactly Why.</h3>
-            <p class="text-gray-700 mb-4 leading-relaxed">
-              Slow apps kill conversions and frustrate users. I'll find your bottlenecks, fix them,
-              and set up monitoring so you catch problems before your customers do.
-            </p>
-
-            <h4 class="font-semibold text-navy mb-2">What I Help With:</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4 space-y-1">
-              <li>Performance audits & bottleneck identification</li>
-              <li>Database optimization (indexes, query tuning)</li>
-              <li>Memory leak detection & resolution</li>
-              <li>Scalability planning</li>
-              <li>Monitoring setup & alerting</li>
-            </ul>
-
-            <h4 class="font-semibold text-navy mb-2">Technologies:</h4>
-            <p class="text-sm text-gray-600">
-              dotTrace, PerfView, BenchmarkDotNet, Application Insights, Azure Monitor, Redis, k6,
-              Azure Load Testing
-            </p>
-          </Card>
-
-          <!-- Service 5: Modernization -->
-          <Card variant="white">
-            <h3 class="text-2xl font-bold text-navy mb-4">
-              Legacy Apps Don't Have to Die - Modernize Them
-            </h3>
-            <p class="text-gray-700 mb-4 leading-relaxed">
-              You don't need to rewrite from scratch (and probably shouldn't). I specialize in
-              incremental modernization that keeps your business running while bringing your tech
-              stack forward.
-            </p>
-
-            <h4 class="font-semibold text-navy mb-2">What I Help With:</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4 space-y-1">
-              <li>Migration roadmap & risk assessment</li>
-              <li>Strangler Fig pattern implementation</li>
-              <li>Team upskilling during modernization</li>
-              <li>Testing strategies for legacy code</li>
-              <li>Incremental, low-risk migration approaches</li>
-            </ul>
-
-            <h4 class="font-semibold text-navy mb-2">Technologies:</h4>
-            <p class="text-sm text-gray-600">
-              .NET Framework → .NET 9 migration, Microservices, Azure migration, Database
-              modernization
-            </p>
-          </Card>
+  <section>
+    <div class="wrap">
+      <h2>.net and azure, still</h2>
+      <p class="lede">
+        Agents don't replace knowing the platform. I've worked with .NET for more than{' '}
+        {EXPERIENCE_YEARS} years and Azure for {AZURE_YEARS}.
+      </p>
+      <div class="platforms">
+        <div>
+          <h3>.NET consulting</h3>
+          <p>
+            Move from .NET Framework to modern .NET a piece at a time. Get help with architecture,
+            slow apps, SignalR and code your team is afraid to touch.
+          </p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Working Together Section -->
-  <section class="py-20 bg-white">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-3xl font-bold text-navy mb-8 text-center">Working Together Is Simple</h2>
-
-        <div class="grid md:grid-cols-4 gap-6 mb-12">
-          <div class="text-center">
-            <div
-              class="bg-navy text-white text-2xl font-bold rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4"
-            >
-              1
-            </div>
-            <h3 class="font-bold text-navy mb-2">Discovery Call (Free)</h3>
-            <p class="text-gray-700 text-sm">
-              30 minutes. No slides, no pitch. Just you explaining what's broken and me telling you
-              honestly if I can help.
-            </p>
-          </div>
-          <div class="text-center">
-            <div
-              class="bg-navy text-white text-2xl font-bold rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4"
-            >
-              2
-            </div>
-            <h3 class="font-bold text-navy mb-2">Straight-Talk Proposal</h3>
-            <p class="text-gray-700 text-sm">
-              Within 48 hours: clear scope, fixed price, expected outcomes. If something doesn't
-              make sense, we revise it until it does.
-            </p>
-          </div>
-          <div class="text-center">
-            <div
-              class="bg-navy text-white text-2xl font-bold rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4"
-            >
-              3
-            </div>
-            <h3 class="font-bold text-navy mb-2">Embedded Partnership</h3>
-            <p class="text-gray-700 text-sm">
-              I work with your team, not around them. Slack access, code reviews, pair programming —
-              whatever moves fastest.
-            </p>
-          </div>
-          <div class="text-center">
-            <div
-              class="bg-navy text-white text-2xl font-bold rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4"
-            >
-              4
-            </div>
-            <h3 class="font-bold text-navy mb-2">Knowledge Transfer</h3>
-            <p class="text-gray-700 text-sm">
-              The engagement ends when your team can maintain everything without me. Documentation,
-              training, architecture decision records — it's all yours.
-            </p>
-          </div>
-        </div>
-
-        <Card variant="light" class="text-center">
-          <h3 class="text-xl font-bold text-navy mb-6">Engagement Types</h3>
-          <div class="grid md:grid-cols-3 gap-6 text-left">
-            <div>
-              <h4 class="font-semibold text-navy mb-2">Short-Term Projects</h4>
-              <p class="text-sm text-gray-700">
-                Architecture reviews, performance audits, migration planning (2-4 weeks)
-              </p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-navy mb-2">Ongoing Advisory</h4>
-              <p class="text-sm text-gray-700">
-                Monthly retainer for continuous guidance, code reviews, technical leadership
-              </p>
-            </div>
-            <div>
-              <h4 class="font-semibold text-navy mb-2">Team Training</h4>
-              <p class="text-sm text-gray-700">
-                Custom workshops on .NET, Azure, SignalR, or modern development practices
-              </p>
-            </div>
-          </div>
-        </Card>
-
-        <div class="mt-8 text-center">
-          <p class="text-gray-700 leading-relaxed">
-            I keep things simple. We'll chat about your needs, I'll send a straightforward proposal,
-            and you decide if it makes sense. No pressure, no games.
+        <div>
+          <h3>Azure consulting</h3>
+          <p>
+            Plan a migration, design for the traffic you really have and find out where the money
+            goes each month.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Social Proof Section -->
-  <section class="py-20 bg-navy-light">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-5xl mx-auto">
-        <h2 class="text-3xl font-bold text-white mb-12 text-center">Proven Track Record</h2>
-
-        <div class="grid md:grid-cols-2 gap-8">
-          <Card variant="navy">
-            <h3 class="text-xl font-bold mb-3">SignalR Mastery Course</h3>
-            <p class="text-gray-200 mb-4">
-              Thousands of developers have taken my SignalR course. I'm still building real-time
-              features for clients, so what I teach comes from what I ship.
-            </p>
-            <a href="/courses" class="text-gold hover:text-gold-warm font-semibold">
-              View Courses →
-            </a>
-          </Card>
-
-          <Card variant="navy">
-            <h3 class="text-xl font-bold mb-3">Conference Speaker & Community Leader</h3>
-            <p class="text-gray-200 mb-4">
-              I've been speaking at conferences and user groups for over a decade. I keep doing it
-              because there's nothing like seeing someone's face when a concept clicks. That, and I
-              really like free conference t-shirts.
-            </p>
-            <a href="/articles" class="text-gold hover:text-gold-warm font-semibold">
-              Read Articles →
-            </a>
-          </Card>
-        </div>
+  <section class="gold">
+    <div class="wrap stage">
+      <div>
+        <h2 class="story">a client story</h2>
+        <p>
+          A business lost its only developer. What was left was 20 years of Visual Basic and .NET,
+          with no documentation and no source control.
+        </p>
+        <p>
+          I used Claude to find the latest code, understand it and handle support tickets. The
+          project is still going today.
+        </p>
+        <p class="go"><a href={INTERVIEW_URL}>Watch me tell the story</a> (26 minutes)</p>
       </div>
+      <InterviewVideo />
     </div>
   </section>
 
-  <!-- Final CTA Section -->
-  <section class="py-20 bg-gold">
-    <div class="container mx-auto px-4 lg:px-8">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-3xl lg:text-4xl font-bold text-navy mb-6">
-          Ready to Stop Fighting Your Architecture?
-        </h2>
-        <p class="text-xl text-navy mb-8">
-          In 30 minutes, we'll map your constraints and identify paths forward that actually fit
-          your reality. You'll leave with clarity — whether or not we work together.
-        </p>
-
-        <Button
-          href="https://app.onecal.io/b/kevin-griffin/chat"
-          variant="primary"
-          size="lg"
-          class="!bg-navy !text-gold border-2 border-navy hover:!bg-navy-light"
-        >
-          Schedule a free discovery call
-        </Button>
-
-        <p class="text-sm text-navy mt-6 opacity-80">
-          I respond within one business day. Not ready yet?{' '}
-          <a href="/articles" class="underline hover:text-navy-light">Read my articles</a> or{' '}
-          <a href="/courses" class="underline hover:text-navy-light">check out my courses</a> to see my
-          teaching style.
-        </p>
-      </div>
+  <section>
+    <div class="wrap two">
+      <h2>how it works</h2>
+      <ol class="steps numbered">
+        {
+          process.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
+
+  <ContactBand />
 </BaseLayout>
+
+<style>
+  .intro {
+    padding: clamp(28px, 5vw, 72px) 0 clamp(56px, 7vw, 96px);
+  }
+  .intro h1 {
+    max-width: 15em;
+  }
+  .teams {
+    padding: clamp(36px, 4.5vw, 60px) 0;
+  }
+  .teams h2 {
+    font-size: 1.35rem;
+  }
+  .teams :global(.names) {
+    padding: 16px 0;
+  }
+  .platforms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    margin-top: 52px;
+  }
+  .platforms p {
+    margin-top: 12px;
+  }
+  .story {
+    margin-bottom: 24px;
+  }
+  .numbered {
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+  .numbered li::marker {
+    font: 750 1.35rem var(--font-display);
+  }
+  @media (max-width: 820px) {
+    .platforms {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,6 +1,6 @@
 import type { APIContext } from 'astro';
 import { getCollection } from 'astro:content';
-import { MVP_TIME } from '../consts';
+import { EXPERIENCE_YEARS, MVP_TIME } from '../consts';
 
 export async function GET(_context: APIContext) {
   const posts = await getCollection('blog');
@@ -17,21 +17,22 @@ export async function GET(_context: APIContext) {
     .join('\n');
 
   const body = `---
-title: "Kevin W. Griffin — Azure & .NET Architect"
+title: "Kevin Griffin | AI-first engineer"
 canonical: https://consultwithgriff.com
 ---
 
-# Kevin W. Griffin
+# Kevin Griffin
 
-Independent software consultant specializing in ASP.NET Core, Microsoft Azure, and modern web development. ${MVP_TIME}.
+I help teams put AI agents to work on the software they already have. I've been writing software for ${EXPERIENCE_YEARS} years, I'm a ${MVP_TIME}, and I still consult on .NET and Azure.
 
 ## Navigation
 
-- [About](https://consultwithgriff.com/about)
 - [Consulting](https://consultwithgriff.com/consulting)
+- [About](https://consultwithgriff.com/about)
 - [Articles](https://consultwithgriff.com/articles)
-- [Courses](https://consultwithgriff.com/courses)
+- [Talks](https://consultwithgriff.com/timeline)
 - [Contact](https://consultwithgriff.com/contact)
+- [Courses](https://consultwithgriff.com/courses)
 
 ## Agent-friendly resources
 

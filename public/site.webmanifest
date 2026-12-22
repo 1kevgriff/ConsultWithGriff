@@ -1,7 +1,7 @@
 {
-  "name": "Kevin W. Griffin - Azure & .NET Architect",
+  "name": "Kevin Griffin | AI-first engineer",
   "short_name": "ConsultWithGriff",
-  "description": "Independent software consultant specializing in ASP.NET Core, Microsoft Azure, and modern web development. 16-time Microsoft MVP.",
+  "description": "I help teams put AI agents to work on the software they already have. 17-time Microsoft MVP.",
   "icons": [
     {
       "src": "/favicon-16x16.png",
@@ -19,7 +19,7 @@
       "type": "image/png"
     }
   ],
-  "theme_color": "#1B3C59",
+  "theme_color": "#2337D4",
   "background_color": "#ffffff",
   "display": "standalone",
   "start_url": "/",
