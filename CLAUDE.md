@@ -103,6 +103,21 @@ Deployed to Azure Static Web Apps:
 - Configuration in `public/staticwebapp.config.json`
 - Extensive redirect rules (190+ redirects) for legacy URLs
 - Custom 404 handling via `/404/index.html`
+- Every merge to `main` deploys the live site. There's no staging step after the PR build.
+
+### CI and Dependency Updates
+
+- **Merge order**: Renovate automerges its weekly non-major PR as soon as it's green, so it can land ahead of other dependency PRs and leave them with lockfile conflicts. Fix by taking `main`'s files, reapplying the bump, and regenerating the lockfile.
+- **Node version**: Azure's builder (Oryx) supports only specific Node versions and lags new releases. Keep `engines.node` at `24.x`. An exact pin like `24.24.0` failed the build, so Renovate is disabled for `node`.
+- **Dependabot**: Its runs can't read Actions secrets, so the workflow skips the deploy step on them. A green Dependabot PR wasn't deployed to a preview.
+- **OG images**: `npm run build` doesn't call `generate:og`. A green build says nothing about a `@google/genai` upgrade, so run the script to check one.
+
+### Credential Numbers
+
+MVP count and years of experience live in `src/consts.ts`; read the comment there before changing them. The same numbers are repeated outside the build and must be updated by hand:
+
+- `src/content/docs/SignalR-Mastery.md` frontmatter
+- LinkedIn, in three separate places: headline, About, and Services
 
 ## Key Files to Understand
 
