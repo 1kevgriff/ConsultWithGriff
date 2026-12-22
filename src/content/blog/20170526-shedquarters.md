@@ -27,8 +27,8 @@ Today, I bought my **Shedquarters**.
 
 > Note: These are the model I bought, but mine is more customized.
 >
-> ![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/model_1.jpg)
-> ![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/model_2.jpg)
+> ![](./images/20170526-shedquarters-model-1.jpg)
+> ![](./images/20170526-shedquarters-model-2.jpg)
 
 The pictures above show the "base" model of the building I'm buying. My shed will have a real door on the right hand corner, and windows going all the way around.
 
@@ -40,7 +40,7 @@ This post will be a story of the work I do on my Shedquarters, and also an overv
 
 Here is a _before_ picture of where there Shedquarters is going to live.
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/ShedPlotBefore.jpg)
+![](./images/20170526-shedquarters-shed-plot-before.jpg)
 
 Normally with these types of sheds, they can just be dropped on the ground or put up on blocks. That's not a _bad_ way to secure the shed, however, this area is prone to holding water when it rains. Several _epic_ rainstorms recently have caused me to reevaluate the foundation for my Shedquarters.
 
@@ -50,7 +50,7 @@ I'm not opposed to a bit of hard work, so I went for a compromise of pouring con
 
 Since these sheds are turnkey, I already knew where the piers should go.
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/ShedPlotMarkedOut.jpg)
+![](./images/20170526-shedquarters-shed-plot-marked-out.jpg)
 
 Each "line" is ~64 inches from the other lines and have 5 crosses in them. A total of 15 piers.
 
@@ -74,11 +74,11 @@ Getting the drawings was fairly easy! I just asked. Since the company I'm using 
 
 Digging holes is hard work. I threw money at the problem and rented a towable auger for a day.
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/TowableAuger.jpg)
+![](./images/20170526-shedquarters-towable-auger.jpg)
 
 With the help of my dad and brother-in-law, we dug out 15 holes - each about 30 inches deep. As I said above, the area is prone to holding water, so the holes filled up pretty quickly! This process took about 30 minutes total. Much easier than digging out holes by hand.
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/DiggingHoles.jpg)
+![](./images/20170526-shedquarters-digging-holes.jpg)
 
 Once all the holes were dug, I cut concrete forms and leveled them all with the highest point in the area. Then I dumped a bag or two of concrete into the holes. Because of the amount of water in the holes, we didn't mix the concrete first. If you dump the bag, it can be mixed _in_ the hole - saving a ton of time and effort.
 
@@ -86,13 +86,13 @@ Along with concrete, I added 3 pieces of rebar to secure the bottom part of the 
 
 These had to sit overnight.
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/AllHolesDug.jpg)
+![](./images/20170526-shedquarters-all-holes-dug.jpg)
 
 ## June 25, 2017 - Pouring Footings
 
 After giving the base of the footings a day to dry, we poured the footings. The concrete for these had to be mixed by hand
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/PouredAndReady.jpg)
+![](./images/20170526-shedquarters-poured-and-ready.jpg)
 
 Next is the FUN part! The shed delivery!
 
@@ -102,7 +102,7 @@ FINALLY! The Shedquarters came today! After all the prep to ensure that we would
 
 The shed showed up on my driveway!
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/ShedDelivery.jpg)
+![](./images/20170526-shedquarters-shed-delivery.jpg)
 
 The entire process took about 20 minutes. There was a team of 3 guys, and they backed the shed into my backyard and dropped it on the footings I had poured. And guess what, the footings were near perfect!
 
@@ -124,11 +124,11 @@ To test the electrical outlets, we wired up up a heavy duty extension cord to "p
 
 We also had to install 2x4 beams across the roof to hang drywall from. Here is a picture of the completed work:
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/ShedFloorBeams.jpg)
+![](./images/20170526-shedquarters-shed-floor-beams.jpg)
 
 Once the beams were in, we could hang the recessed LED lights I bought. I'll have 8, in total, plus a ceiling fan in the middle of the room. These LEDs throw a ton of light, and do a great job of filtering it across everywhere.
 
-![](https://griffcdn.blob.core.windows.net/kevgriffinpublic/shedquarters/ShedLighting.jpg)
+![](./images/20170526-shedquarters-shed-lighting.jpg)
 
 Next step - ETHERNET and real power.
 
